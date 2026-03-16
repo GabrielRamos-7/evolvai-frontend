@@ -1,24 +1,26 @@
-"use client"
 
-import { useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { redirect } from "next/navigation"
 import { authClient } from "./_lib/auth-client"
+import { getHomeData } from "./_lib/api/fetch_generated"
+import dayjs from "dayjs"
+import { headers } from "next/headers"
 
-export default function Home() {
-    const router = useRouter()
-    const { data: session, isPending } = authClient.useSession()
-
-    useEffect(() => {
-        if (!isPending && !session) {
-            router.replace("/auth")
+export default async function Home() {
+    const session = await authClient.getSession({
+        fetchOptions: {
+            headers: await headers(),
         }
-    }, [session, isPending, router])
+    })
 
-    if (isPending || !session) return null
+    
+    if (!session.data?.user) redirect("/auth")
 
+    const homeData = await getHomeData(dayjs().format("YYYY-MM-DD"))
+    
+    console.log(homeData)
     return (
         <div className="flex min-h-screen items-center justify-center bg-black text-white">
-            <h1 className="text-2xl font-semibold">Bem-vindo, {session.user.name}</h1>
+            <h1 className="text-2xl font-semibold">Bem-vindo, {session.data?.user?.name}</h1>
         </div>
     )
 }
