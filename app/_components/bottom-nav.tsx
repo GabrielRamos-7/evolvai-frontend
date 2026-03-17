@@ -1,0 +1,51 @@
+"use client"
+
+import { usePathname } from "next/navigation"
+import Link from "next/link"
+import { House, Calendar, Sparkles, ChartNoAxesCombined, UserRound } from "lucide-react"
+
+const NAV_ITEMS = [
+    { icon: House, href: "/", label: "Home" },
+    { icon: Calendar, href: "#", label: "Agenda" },
+    { icon: Sparkles, href: "#", label: "AI", isCenter: true },
+    { icon: ChartNoAxesCombined, href: "#", label: "Stats" },
+    { icon: UserRound, href: "#", label: "Perfil" },
+] as const
+
+export function BottomNav() {
+    const pathname = usePathname()
+
+    return (
+        <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background">
+            <div className="mx-auto flex max-w-[402px] items-center justify-around py-2">
+                {NAV_ITEMS.map((item) => {
+                    const isActive = item.href === "/" && pathname === "/"
+                    const Icon = item.icon
+
+                    if (item.isCenter) {
+                        return (
+                            <div key={item.label} className="flex flex-col items-center">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary">
+                                    <Icon className="h-6 w-6 text-primary-foreground" />
+                                </div>
+                            </div>
+                        )
+                    }
+
+                    return (
+                        <Link
+                            key={item.label}
+                            href={item.href}
+                            className={`flex flex-col items-center gap-0.5 p-2 ${
+                                isActive ? "text-primary" : "text-muted-foreground"
+                            }`}
+                        >
+                            <Icon className="h-6 w-6" />
+                            <span className="text-[10px]">{item.label}</span>
+                        </Link>
+                    )
+                })}
+            </div>
+        </nav>
+    )
+}
