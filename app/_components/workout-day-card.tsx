@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { Clock, Dumbbell } from "lucide-react"
 
@@ -9,6 +10,8 @@ interface WorkoutDayCardProps {
     estimatedDurationInSeconds: number
     exercisesCount: number
     coverImageUrl?: string
+    workoutPlanId?: string
+    workoutDayId?: string
 }
 
 const WEEKDAY_LABELS: Record<string, string> = {
@@ -38,6 +41,8 @@ export function WorkoutDayCard({
     estimatedDurationInSeconds,
     exercisesCount,
     coverImageUrl,
+    workoutPlanId,
+    workoutDayId,
 }: WorkoutDayCardProps) {
     if (isRest) {
         return (
@@ -47,7 +52,7 @@ export function WorkoutDayCard({
         )
     }
 
-    return (
+    const card = (
         <div className="relative h-[200px] w-full overflow-hidden rounded-2xl">
             {coverImageUrl ? (
                 <Image
@@ -83,4 +88,10 @@ export function WorkoutDayCard({
             </div>
         </div>
     )
+
+    if (workoutPlanId && workoutDayId) {
+        return <Link href={`/workout/${workoutPlanId}/${workoutDayId}`}>{card}</Link>
+    }
+
+    return card
 }

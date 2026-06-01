@@ -36,7 +36,7 @@ export default async function AuthPage() {
             <div className="absolute bottom-0 left-1/2 w-full max-w-[402px] -translate-x-1/2 rounded-t-[20px] bg-primary px-5 pb-5 pt-10 flex flex-col gap-[60px] items-center z-10">
                 <div className="flex flex-col gap-6 items-center w-full">
                     <p className="text-[20px] font-semibold leading-[1.05] text-primary-foreground text-center">
-                        O app que vai transformar a forma como você treina.
+                        Um dia... Ou dia um?
                     </p>
                     <GoogleLoginButton />
                 </div>

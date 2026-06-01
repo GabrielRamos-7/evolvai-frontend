@@ -1,0 +1,167 @@
+import { redirect } from "next/navigation"
+import { headers } from "next/headers"
+import Link from "next/link"
+import Image from "next/image"
+import { Inter_Tight } from "next/font/google"
+import { ChevronLeft, Clock, Dumbbell, Zap, CircleHelp } from "lucide-react"
+import { authClient } from "@/app/_lib/auth-client"
+import { getWorkoutDay } from "@/app/_lib/api/fetch_generated"
+import { Badge } from "@/components/ui/badge"
+import { BottomNav } from "@/app/_components/bottom-nav"
+import { StartSessionButton, CompleteSessionButton, CompletedButton } from "./session-buttons"
+
+const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
+
+const WEEKDAY_LABELS: Record<string, string> = {
+    MONDAY: "Segunda",
+    TUESDAY: "Terça",
+    WEDNESDAY: "Quarta",
+    THURSDAY: "Quinta",
+    FRIDAY: "Sexta",
+    SATURDAY: "Sábado",
+    SUNDAY: "Domingo",
+}
+
+function formatDuration(seconds: number): string {
+    const minutes = Math.floor(seconds / 60)
+    if (minutes >= 60) {
+        const hours = Math.floor(minutes / 60)
+        const remainingMinutes = minutes % 60
+        return remainingMinutes > 0 ? `${hours}h ${remainingMinutes}min` : `${hours}h`
+    }
+    return `${minutes}min`
+}
+
+export default async function WorkoutDayPage({
+    params,
+}: {
+    params: Promise<{ workoutPlanId: string; workoutDayId: string }>
+}) {
+    const { workoutPlanId, workoutDayId } = await params
+
+    const session = await authClient.getSession({
+        fetchOptions: { headers: await headers() },
+    })
+
+    if (!session.data?.user) redirect("/auth")
+
+    const response = await getWorkoutDay(workoutPlanId, workoutDayId)
+
+    if (response.status !== 200) redirect("/")
+
+    const workoutDay = response.data
+
+    const activeSession = workoutDay.sessions.find((s) => s.startedAt && !s.completedAt)
+    const completedSession = workoutDay.sessions.find((s) => s.completedAt)
+    const hasStarted = !!activeSession
+    const hasCompleted = !!completedSession
+
+    return (
+        <div className={`flex min-h-screen flex-col bg-background pb-20 ${interTight.className}`}>
+            <div className="flex flex-col gap-5 p-5">
+                {/* Header */}
+                <div className="flex items-center justify-between">
+                    <Link href="/">
+                        <ChevronLeft className="h-6 w-6 text-foreground" />
+                    </Link>
+                    <h1 className="text-lg font-semibold text-foreground">
+                        {hasStarted ? "Treino de Hoje" : WEEKDAY_LABELS[workoutDay.weekDay] ?? workoutDay.weekDay}
+                    </h1>
+                    <div className="h-6 w-6" />
+                </div>
+
+                {/* Workout Card */}
+                <div className="relative h-[200px] w-full overflow-hidden rounded-xl">
+                    {workoutDay.coverImageUrl ? (
+                        <Image
+                            src={workoutDay.coverImageUrl}
+                            alt={workoutDay.name}
+                            fill
+                            className="object-cover"
+                            unoptimized
+                        />
+                    ) : (
+                        <div className="absolute inset-0 bg-foreground" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
+                    <div className="absolute inset-0 flex flex-col justify-between p-5">
+                        <div>
+                            <Badge className="gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold uppercase text-white backdrop-blur-sm">
+                                <span className="text-xs">{WEEKDAY_LABELS[workoutDay.weekDay] ?? workoutDay.weekDay}</span>
+                            </Badge>
+                        </div>
+                        <div className="flex items-end justify-between">
+                            <div className="flex flex-col gap-2">
+                                <h2 className="text-2xl font-semibold leading-tight text-background">
+                                    {workoutDay.name}
+                                </h2>
+                                <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-1 text-background/70">
+                                        <Clock className="h-3.5 w-3.5" />
+                                        <span className="text-xs">{formatDuration(workoutDay.estimatedDurationInSeconds)}</span>
+                                    </div>
+                                    <div className="flex items-center gap-1 text-background/70">
+                                        <Dumbbell className="h-3.5 w-3.5" />
+                                        <span className="text-xs">{workoutDay.exercises.length} exercícios</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {!hasStarted && !hasCompleted && (
+                                <StartSessionButton
+                                    workoutPlanId={workoutPlanId}
+                                    workoutDayId={workoutDayId}
+                                />
+                            )}
+                        </div>
+                    </div>
+                </div>
+
+                {/* Exercises List */}
+                <div className="flex flex-col gap-3">
+                    {workoutDay.exercises
+                        .sort((a, b) => a.order - b.order)
+                        .map((exercise) => (
+                            <div
+                                key={exercise.id}
+                                className="flex items-start justify-between rounded-xl border border-border p-4"
+                            >
+                                <div className="flex flex-1 flex-col gap-3">
+                                    <div className="flex items-center justify-between">
+                                        <p className="text-base font-semibold text-foreground">
+                                            {exercise.name}
+                                        </p>
+                                        <CircleHelp className="h-5 w-5 text-muted-foreground" />
+                                    </div>
+                                    <div className="flex gap-1.5">
+                                        <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold uppercase text-muted-foreground">
+                                            {exercise.sets} séries
+                                        </span>
+                                        <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold uppercase text-muted-foreground">
+                                            {exercise.reps} reps
+                                        </span>
+                                        <span className="flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold uppercase text-muted-foreground">
+                                            <Zap className="h-3.5 w-3.5" />
+                                            {exercise.restTimeInSeconds}s
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                </div>
+
+                {/* Bottom Action Button */}
+                {hasCompleted ? (
+                    <CompletedButton />
+                ) : hasStarted ? (
+                    <CompleteSessionButton
+                        workoutPlanId={workoutPlanId}
+                        workoutDayId={workoutDayId}
+                        sessionId={activeSession.id}
+                    />
+                ) : null}
+            </div>
+
+            <BottomNav />
+        </div>
+    )
+}

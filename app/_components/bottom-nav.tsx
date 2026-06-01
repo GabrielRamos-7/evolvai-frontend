@@ -5,8 +5,8 @@ import Link from "next/link"
 import { House, Calendar, Sparkles, ChartNoAxesCombined, UserRound } from "lucide-react"
 
 const NAV_ITEMS = [
-    { icon: House, href: "/", label: "Home" },
-    { icon: Calendar, href: "#", label: "Agenda" },
+    { icon: House, href: "/", label: "Home", matchPrefix: "/" },
+    { icon: Calendar, href: "/workouts", label: "Agenda", matchPrefix: "/workouts" },
     { icon: Sparkles, href: "#", label: "AI", isCenter: true },
     { icon: ChartNoAxesCombined, href: "#", label: "Stats" },
     { icon: UserRound, href: "#", label: "Perfil" },
@@ -19,10 +19,15 @@ export function BottomNav() {
         <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background">
             <div className="mx-auto flex max-w-[402px] items-center justify-around py-2">
                 {NAV_ITEMS.map((item) => {
-                    const isActive = item.href === "/" && pathname === "/"
+                    const isActive =
+                        "matchPrefix" in item
+                            ? item.matchPrefix === "/"
+                                ? pathname === "/"
+                                : pathname.startsWith(item.matchPrefix)
+                            : false
                     const Icon = item.icon
 
-                    if (item.isCenter) {
+                    if ("isCenter" in item && item.isCenter) {
                         return (
                             <div key={item.label} className="flex flex-col items-center">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary">

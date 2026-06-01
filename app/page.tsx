@@ -77,6 +77,8 @@ export default async function Home() {
                         estimatedDurationInSeconds={homeData.todayWorkoutDay.estimatedDurationInSeconds}
                         exercisesCount={homeData.todayWorkoutDay.exercisesCount}
                         coverImageUrl={homeData.todayWorkoutDay.coverImageUrl}
+                        workoutPlanId={homeData.todayWorkoutDay.workoutPlanId}
+                        workoutDayId={homeData.todayWorkoutDay.id}
                     />
                 </div>
             )}
