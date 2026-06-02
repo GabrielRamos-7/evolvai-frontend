@@ -8,7 +8,7 @@ const NAV_ITEMS = [
     { icon: House, href: "/", label: "Home", matchPrefix: "/" },
     { icon: Calendar, href: "/workouts", label: "Agenda", matchPrefix: "/workouts" },
     { icon: Sparkles, href: "#", label: "AI", isCenter: true },
-    { icon: ChartNoAxesCombined, href: "#", label: "Stats" },
+    { icon: ChartNoAxesCombined, href: "/stats", label: "Stats", matchPrefix: "/stats" },
     { icon: UserRound, href: "/profile", label: "Perfil", matchPrefix: "/profile" },
 ] as const
 
