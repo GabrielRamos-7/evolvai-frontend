@@ -9,7 +9,7 @@ const NAV_ITEMS = [
     { icon: Calendar, href: "/workouts", label: "Agenda", matchPrefix: "/workouts" },
     { icon: Sparkles, href: "#", label: "AI", isCenter: true },
     { icon: ChartNoAxesCombined, href: "#", label: "Stats" },
-    { icon: UserRound, href: "#", label: "Perfil" },
+    { icon: UserRound, href: "/profile", label: "Perfil", matchPrefix: "/profile" },
 ] as const
 
 export function BottomNav() {
