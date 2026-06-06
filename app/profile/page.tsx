@@ -33,7 +33,7 @@ export default async function ProfilePage() {
         ? [
               { icon: Weight, label: "Peso", value: `${formatNumber(trainData.weightInGrams / 1000, 1)} kg` },
               { icon: Ruler, label: "Altura", value: `${formatNumber(trainData.heightInCentimeters / 100, 2)} m` },
-              { icon: Percent, label: "Gordura corporal", value: `${formatNumber(trainData.bodyFatPercentage / 100, 1)}%` },
+              { icon: Percent, label: "Gordura corporal", value: `${formatNumber(trainData.bodyFatPercentage, 1)}%` },
               { icon: Cake, label: "Idade", value: `${trainData.age} anos` },
           ]
         : []

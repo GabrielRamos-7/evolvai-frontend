@@ -32,9 +32,10 @@ export default async function WorkoutPlans(){
             </div>
 
             {activePlan ? (
-                <div className="flex flex-col gap-3 px-5">
+                <div className="flex flex-col gap-1">
                     {activePlan.workoutDays.map(day => (
-                        <WorkoutDayCard
+                        <div key={day.id} className={day.isRest ? "" : ""}>
+                            <WorkoutDayCard
                             key={day.id}
                             name={day.name}
                             weekDay={day.weekDay}
@@ -45,6 +46,7 @@ export default async function WorkoutPlans(){
                             workoutPlanId={activePlan.id}
                             workoutDayId={day.id}
                         />
+                        </div>
                     ))}
                 </div>
             ) : (

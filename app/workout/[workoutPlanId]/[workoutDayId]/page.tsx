@@ -3,12 +3,13 @@ import { headers } from "next/headers"
 import Link from "next/link"
 import Image from "next/image"
 import { Inter_Tight } from "next/font/google"
-import { ChevronLeft, Clock, Dumbbell, Zap, CircleHelp } from "lucide-react"
+import { ChevronLeft, Clock, Dumbbell, Zap } from "lucide-react"
 import { authClient } from "@/app/_lib/auth-client"
 import { getWorkoutDay } from "@/app/_lib/api/fetch_generated"
 import { Badge } from "@/components/ui/badge"
 import { BottomNav } from "@/app/_components/bottom-nav"
 import { StartSessionButton, CompleteSessionButton, CompletedButton } from "./session-buttons"
+import { ExerciseHelpButton } from "@/app/_components/exercise-help-button"
 
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
 
@@ -130,7 +131,7 @@ export default async function WorkoutDayPage({
                                         <p className="text-base font-semibold text-foreground">
                                             {exercise.name}
                                         </p>
-                                        <CircleHelp className="h-5 w-5 text-muted-foreground" />
+                                        <ExerciseHelpButton exerciseName={exercise.name} />
                                     </div>
                                     <div className="flex gap-1.5">
                                         <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold uppercase text-muted-foreground">

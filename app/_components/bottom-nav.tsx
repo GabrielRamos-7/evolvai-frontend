@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { House, Calendar, Sparkles, ChartNoAxesCombined, UserRound } from "lucide-react"
+import { useChatDrawer } from "../_lib/use-chat-drawer"
 
 const NAV_ITEMS = [
     { icon: House, href: "/", label: "Home", matchPrefix: "/" },
@@ -14,6 +15,7 @@ const NAV_ITEMS = [
 
 export function BottomNav() {
     const pathname = usePathname()
+    const { openChat } = useChatDrawer()
 
     return (
         <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background">
@@ -29,11 +31,17 @@ export function BottomNav() {
 
                     if ("isCenter" in item && item.isCenter) {
                         return (
-                            <div key={item.label} className="flex flex-col items-center">
+                            <button
+                                key={item.label}
+                                type="button"
+                                onClick={openChat}
+                                aria-label={item.label}
+                                className="flex flex-col items-center"
+                            >
                                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary">
                                     <Icon className="h-6 w-6 text-primary-foreground" />
                                 </div>
-                            </div>
+                            </button>
                         )
                     }
 
