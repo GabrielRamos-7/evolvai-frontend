@@ -15,14 +15,14 @@ export default async function AuthPage() {
     if (session.data?.user) redirect("/")
 
     return (
-        <div className={`relative h-screen w-full overflow-hidden bg-foreground ${interTight.className}`}>
+        <div className={`relative h-screen w-full overflow-hidden bg-black ${interTight.className}`}>
             {/* Background image */}
             <div className="absolute inset-0">
                 <Image
                     src="/gym-background.jpg"
                     alt=""
                     fill
-                    className="object-cover scale-100 object-[center_50%] "
+                    className="object-cover object-[center_50%]  "
                     priority
                 />
             </div>

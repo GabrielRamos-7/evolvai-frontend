@@ -117,7 +117,7 @@ export function ChatDrawer() {
     return (
         <Dialog.Root open={chatOpen} onOpenChange={setOpen}>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-[60] bg-foreground/40 backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+                <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
                 <Dialog.Content
                     className={`fixed inset-x-0 bottom-0 z-[70] mx-auto flex h-[85vh] w-full max-w-[402px] flex-col rounded-t-2xl border border-border bg-background shadow-xl outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom ${interTight.className}`}
                 >

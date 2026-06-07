@@ -35,17 +35,17 @@ export default async function Home() {
                     className="object-cover"
                     priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/50 to-foreground/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
                 <div className="absolute inset-0 flex flex-col justify-between p-5">
                     <div className="flex items-center justify-between">
                         <Image src="/fit-ai-logo.svg" alt="FIT.AI" width={70} height={30} unoptimized />
                     </div>
                     <div className="flex flex-col gap-3">
                         <div className="flex flex-col gap-1">
-                            <p className="text-sm text-background/80">
+                            <p className="text-sm text-white/80">
                                 Olá, {firstName}
                             </p>
-                            <h1 className="text-2xl font-semibold text-background">
+                            <h1 className="text-2xl font-semibold text-white">
                                 Bora treinar hoje?
                             </h1>
                         </div>

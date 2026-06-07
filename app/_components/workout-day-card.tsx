@@ -64,9 +64,9 @@ export function WorkoutDayCard({
                     unoptimized
                 />
             ) : (
-                <div className="absolute inset-0 bg-foreground" />
+                <div className="absolute inset-0 bg-black" />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
             <div className="absolute inset-0 flex flex-col justify-between p-4">
                 <div>
                     <Badge className="bg-primary text-primary-foreground">
@@ -74,13 +74,13 @@ export function WorkoutDayCard({
                     </Badge>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                    <h3 className="text-lg font-semibold text-background">{name}</h3>
+                    <h3 className="text-lg font-semibold text-white">{name}</h3>
                     <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-1 text-background/80">
+                        <div className="flex items-center gap-1 text-white/80">
                             <Clock className="h-4 w-4" />
                             <span className="text-xs">{formatDuration(estimatedDurationInSeconds)}</span>
                         </div>
-                        <div className="flex items-center gap-1 text-background/80">
+                        <div className="flex items-center gap-1 text-white/80">
                             <Dumbbell className="h-4 w-4" />
                             <span className="text-xs">{exercisesCount} exercícios</span>
                         </div>

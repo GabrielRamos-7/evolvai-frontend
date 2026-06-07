@@ -82,9 +82,9 @@ export default async function WorkoutDayPage({
                             unoptimized
                         />
                     ) : (
-                        <div className="absolute inset-0 bg-foreground" />
+                        <div className="absolute inset-0 bg-black" />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                     <div className="absolute inset-0 flex flex-col justify-between p-5">
                         <div>
                             <Badge className="gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold uppercase text-white backdrop-blur-sm">
@@ -93,15 +93,15 @@ export default async function WorkoutDayPage({
                         </div>
                         <div className="flex items-end justify-between">
                             <div className="flex flex-col gap-2">
-                                <h2 className="text-2xl font-semibold leading-tight text-background">
+                                <h2 className="text-2xl font-semibold leading-tight text-white">
                                     {workoutDay.name}
                                 </h2>
                                 <div className="flex items-center gap-2">
-                                    <div className="flex items-center gap-1 text-background/70">
+                                    <div className="flex items-center gap-1 text-white/70">
                                         <Clock className="h-3.5 w-3.5" />
                                         <span className="text-xs">{formatDuration(workoutDay.estimatedDurationInSeconds)}</span>
                                     </div>
-                                    <div className="flex items-center gap-1 text-background/70">
+                                    <div className="flex items-center gap-1 text-white/70">
                                         <Dumbbell className="h-3.5 w-3.5" />
                                         <span className="text-xs">{workoutDay.exercises.length} exercícios</span>
                                     </div>

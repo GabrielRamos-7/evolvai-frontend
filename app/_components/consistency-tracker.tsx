@@ -1,4 +1,5 @@
 import { Flame } from "lucide-react"
+import Link from "next/link"
 import dayjs from "dayjs"
 
 const WEEK_DAY_LABELS = ["D", "S", "T", "Q", "Q", "S", "S"]
@@ -16,7 +17,7 @@ export function ConsistencyTracker({ consistencyByDay, workoutStreak }: Consiste
         <div className="flex flex-col gap-3 px-5">
             <div className="flex items-center justify-between">
                 <h2 className="text-base font-semibold text-foreground">Consistência</h2>
-                <span className="text-sm text-muted-foreground">Ver histórico</span>
+                <Link href="/stats" className="text-sm text-muted-foreground">Ver histórico</Link>
             </div>
             <div className="flex items-center gap-2">
                 <div className="flex flex-1 gap-1.5">

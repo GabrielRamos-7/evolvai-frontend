@@ -6,6 +6,7 @@ import { authClient } from "../_lib/auth-client"
 import { getUserTrainData } from "../_lib/api/fetch_generated"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { BottomNav } from "../_components/bottom-nav"
+import { ThemeToggle } from "../_components/theme-toggle"
 
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
 
@@ -84,6 +85,11 @@ export default async function ProfilePage() {
                         </p>
                     </div>
                 )}
+
+                {/* Settings */}
+                <div className="flex flex-col gap-3">
+                    <ThemeToggle />
+                </div>
             </div>
 
             <BottomNav />
