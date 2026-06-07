@@ -19,17 +19,17 @@ export default async function AuthPage() {
             {/* Background image */}
             <div className="absolute inset-0">
                 <Image
-                    src="/login-bg.jpg"
+                    src="/gym-background.jpg"
                     alt=""
                     fill
-                    className="object-cover object-center"
+                    className="object-cover scale-100 object-[center_50%] "
                     priority
                 />
             </div>
 
-            {/* FIT.AI Logo */}
+            {/* Logo */}
             <div className="absolute left-1/2 top-12 -translate-x-1/2 z-10">
-                <Image src="/fit-ai-logo.svg" alt="FIT.AI" width={85} height={38} unoptimized />
+                <Image src="/text.svg" alt="Evolv" width={177} height={37} unoptimized />
             </div>
 
             {/* Bottom panel */}
@@ -41,7 +41,7 @@ export default async function AuthPage() {
                     <GoogleLoginButton />
                 </div>
                 <p className="text-[12px] text-primary-foreground/70 leading-[1.4] text-center">
-                    Ao continuar, você concorda com os Termos de Serviço e a Política de Privacidade do FIT.AI.
+                    Ao continuar, você concorda com os Termos de Serviço e a Política de Privacidade do Evolv.
                 </p>
             </div>
         </div>

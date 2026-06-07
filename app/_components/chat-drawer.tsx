@@ -139,7 +139,11 @@ export function ChatDrawer() {
                     <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-4">
                         {messages.length === 0 ? (
                             <div className="mt-auto flex flex-col gap-3 pb-2">
-                                <p className="text-center text-sm text-muted-foreground">Como posso ajudar?</p>
+                                <div className="flex justify-start">
+                                    <div className="max-w-[85%] rounded-2xl rounded-bl-sm bg-muted px-4 py-2.5 text-sm text-foreground">
+                                        Vamos organizar seu treino? 💪
+                                    </div>
+                                </div>
                                 <div className="flex flex-wrap justify-center gap-2">
                                     {SUGGESTIONS.map((s) => (
                                         <button

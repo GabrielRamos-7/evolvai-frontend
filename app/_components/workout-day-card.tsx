@@ -46,8 +46,9 @@ export function WorkoutDayCard({
 }: WorkoutDayCardProps) {
     if (isRest) {
         return (
-            <div className="relative h-[200px] w-full overflow-hidden rounded-2xl bg-muted flex items-center justify-center">
-                <p className="text-lg font-semibold text-muted-foreground">Dia de descanso</p>
+            <div className="flex items-center justify-between px-5 py-3">
+                <span className="text-sm font-medium text-muted-foreground">{WEEKDAY_LABELS[weekDay] ?? weekDay}</span>
+                <span className="text-sm text-muted-foreground/60">Descanso</span>
             </div>
         )
     }

@@ -5,10 +5,10 @@ import Image from "next/image"
 import dayjs from "dayjs"
 import { authClient } from "./_lib/auth-client"
 import { getHomeData } from "./_lib/api/fetch_generated"
-import { Badge } from "@/components/ui/badge"
 import { BottomNav } from "./_components/bottom-nav"
 import { ConsistencyTracker } from "./_components/consistency-tracker"
 import { WorkoutDayCard } from "./_components/workout-day-card"
+import { BoraButton } from "./_components/bora-button"
 
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
 
@@ -49,9 +49,7 @@ export default async function Home() {
                                 Bora treinar hoje?
                             </h1>
                         </div>
-                        <Badge className="w-fit rounded-full bg-accent-orange px-5 py-1.5 text-sm font-semibold text-accent-orange-foreground">
-                            Bora!
-                        </Badge>
+                        <BoraButton />
                     </div>
                 </div>
             </div>
