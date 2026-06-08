@@ -84,7 +84,7 @@ export type CreateWorkoutPlanBodyWorkoutDaysItem = {
   name: string;
   weekDay: CreateWorkoutPlanBodyWorkoutDaysItemWeekDay;
   isRest?: boolean;
-  /** @minimum 1 */
+  /** @minimum 0 */
   estimatedDurationInSeconds: number;
   coverImageUrl?: string;
   exercises: CreateWorkoutPlanBodyWorkoutDaysItemExercisesItem[];
@@ -127,7 +127,7 @@ export type CreateWorkoutPlan201WorkoutDaysItem = {
   name: string;
   weekDay: CreateWorkoutPlan201WorkoutDaysItemWeekDay;
   isRest: boolean;
-  /** @minimum 1 */
+  /** @minimum 0 */
   estimatedDurationInSeconds: number;
   coverImageUrl?: string;
   exercises: CreateWorkoutPlan201WorkoutDaysItemExercisesItem[];
@@ -360,6 +360,7 @@ export type GetStatsParams = {
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
    */
   to: string;
+  tz?: string;
 };
 
 export type GetStats200ConsistencyByDay = {
@@ -391,13 +392,16 @@ export type GetStats500 = {
  * @nullable
  */
 export type GetUserTrainData200 = {
-  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12} | 00000000-0000-0000-0000-000000000000 | ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   userId: string;
   userName: string;
-  weightInGrams: number;
-  heightInCentimeters: number;
-  age: number;
-  bodyFatPercentage: number;
+  /** @nullable */
+  weightInGrams: number | null;
+  /** @nullable */
+  heightInCentimeters: number | null;
+  /** @nullable */
+  age: number | null;
+  /** @nullable */
+  bodyFatPercentage: number | null;
 } | null;
 
 export type GetUserTrainData401 = {
@@ -411,19 +415,22 @@ export type GetUserTrainData500 = {
 };
 
 export type UpsertUserTrainDataBody = {
-  weightInGrams: number;
-  heightInCentimeters: number;
-  age: number;
-  bodyFatPercentage: number;
+  weightInGrams?: number;
+  heightInCentimeters?: number;
+  age?: number;
+  bodyFatPercentage?: number;
 };
 
 export type UpsertUserTrainData200 = {
-  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   userId: string;
-  weightInGrams: number;
-  heightInCentimeters: number;
-  age: number;
-  bodyFatPercentage: number;
+  /** @nullable */
+  weightInGrams: number | null;
+  /** @nullable */
+  heightInCentimeters: number | null;
+  /** @nullable */
+  age: number | null;
+  /** @nullable */
+  bodyFatPercentage: number | null;
 };
 
 export type UpsertUserTrainData401 = {

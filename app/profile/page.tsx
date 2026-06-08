@@ -30,14 +30,28 @@ export default async function ProfilePage() {
     const trainDataResponse = await getUserTrainData()
     const trainData = trainDataResponse.status === 200 ? trainDataResponse.data : null
 
-    const metrics = trainData
-        ? [
-              { icon: Weight, label: "Peso", value: `${formatNumber(trainData.weightInGrams / 1000, 1)} kg` },
-              { icon: Ruler, label: "Altura", value: `${formatNumber(trainData.heightInCentimeters / 100, 2)} m` },
-              { icon: Percent, label: "Gordura corporal", value: `${formatNumber(trainData.bodyFatPercentage, 1)}%` },
-              { icon: Cake, label: "Idade", value: `${trainData.age} anos` },
-          ]
-        : []
+    const metrics = [
+        {
+            icon: Weight,
+            label: "Peso",
+            value: trainData?.weightInGrams != null ? `${formatNumber(trainData.weightInGrams / 1000, 1)} kg` : null,
+        },
+        {
+            icon: Ruler,
+            label: "Altura",
+            value: trainData?.heightInCentimeters != null ? `${formatNumber(trainData.heightInCentimeters / 100, 2)} m` : null,
+        },
+        {
+            icon: Percent,
+            label: "Gordura corporal",
+            value: trainData?.bodyFatPercentage != null ? `${formatNumber(trainData.bodyFatPercentage, 1)}%` : null,
+        },
+        {
+            icon: Cake,
+            label: "Idade",
+            value: trainData?.age != null ? `${trainData.age} anos` : null,
+        },
+    ]
 
     return (
         <div className={`flex min-h-screen flex-col bg-background pb-20 ${interTight.className}`}>
@@ -59,7 +73,7 @@ export default async function ProfilePage() {
                 </div>
 
                 {/* Metrics */}
-                {metrics.length > 0 ? (
+                <div className="flex flex-col gap-3">
                     <div className="grid grid-cols-2 gap-3">
                         {metrics.map((metric) => {
                             const Icon = metric.icon
@@ -72,19 +86,19 @@ export default async function ProfilePage() {
                                         <Icon className="h-4 w-4" />
                                         <span className="text-xs font-medium uppercase">{metric.label}</span>
                                     </div>
-                                    <span className="text-2xl font-semibold text-foreground">{metric.value}</span>
+                                    {metric.value != null ? (
+                                        <span className="text-2xl font-semibold text-foreground">{metric.value}</span>
+                                    ) : (
+                                        <span className="text-2xl font-semibold text-muted-foreground/40">—</span>
+                                    )}
                                 </div>
                             )
                         })}
                     </div>
-                ) : (
-                    <div className="flex flex-col items-center gap-1 rounded-xl border border-dashed border-border p-6 text-center">
-                        <p className="text-sm font-semibold text-foreground">Dados de treino incompletos</p>
-                        <p className="text-xs text-muted-foreground">
-                            Complete seus dados físicos para acompanhar sua evolução.
-                        </p>
-                    </div>
-                )}
+                    <p className="text-center text-xs text-muted-foreground">
+                        Todos os dados são opcionais e privados. Converse com a IA para preenchê-los.
+                    </p>
+                </div>
 
                 {/* Settings */}
                 <div className="flex flex-col gap-3">
