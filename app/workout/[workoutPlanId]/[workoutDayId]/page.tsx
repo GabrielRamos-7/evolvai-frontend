@@ -41,7 +41,7 @@ export default async function WorkoutDayPage({
     const { workoutPlanId, workoutDayId } = await params
 
     const session = await authClient.getSession({
-        fetchOptions: { headers: await headers() },
+        fetchOptions: { headers: { cookie: (await headers()).get("cookie") ?? "" } },
     })
 
     if (!session.data?.user) redirect("/auth")

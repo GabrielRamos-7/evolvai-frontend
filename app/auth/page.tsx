@@ -9,7 +9,7 @@ const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
 
 export default async function AuthPage() {
     const session = await authClient.getSession({
-        fetchOptions: { headers: await headers() }
+        fetchOptions: { headers: { cookie: (await headers()).get("cookie") ?? "" } }
     })
 
     if (session.data?.user) redirect("/")
@@ -22,7 +22,7 @@ export default async function AuthPage() {
                     src="/gym-background.jpg"
                     alt=""
                     fill
-                    className="object-cover object-[center_50%]  "
+                    className="object-cover object-[center_20%]"
                     priority
                 />
             </div>

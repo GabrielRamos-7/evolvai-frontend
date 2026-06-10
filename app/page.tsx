@@ -14,7 +14,7 @@ const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
 
 export default async function Home() {
     const session = await authClient.getSession({
-        fetchOptions: { headers: await headers() },
+        fetchOptions: { headers: { cookie: (await headers()).get("cookie") ?? "" } },
     })
 
     if (!session.data?.user) redirect("/auth")
@@ -38,7 +38,7 @@ export default async function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
                 <div className="absolute inset-0 flex flex-col justify-between p-5">
                     <div className="flex items-center justify-between">
-                        <Image src="/fit-ai-logo.svg" alt="FIT.AI" width={70} height={30} unoptimized />
+                        <Image src="/text.svg" alt="FIT.AI" width={140} height={30} unoptimized />
                     </div>
                     <div className="flex flex-col gap-3">
                         <div className="flex flex-col gap-1">

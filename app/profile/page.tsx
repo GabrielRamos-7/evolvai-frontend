@@ -19,7 +19,7 @@ function formatNumber(value: number, fractionDigits: number): string {
 
 export default async function ProfilePage() {
     const session = await authClient.getSession({
-        fetchOptions: { headers: await headers() },
+        fetchOptions: { headers: { cookie: (await headers()).get("cookie") ?? "" } },
     })
 
     if (!session.data?.user) redirect("/auth")
