@@ -1,82 +1,81 @@
 Usamos as seguintes ferramentas para interagir com a API do projeto:
 
-- Orval (https://orval.dev/) para gerar funções e tipos
-- TanStack Query (integrado com o Orval)
+- Orval (https://orval.dev/) para gerar funções e tipos (client `fetch`, sem TanStack Query)
+- Server Actions do Next.js para mutations disparadas por Client Components
+- Vercel AI SDK (`@ai-sdk/react`) para o chat de IA (streaming)
+
+O client gerado fica em `@/app/_lib/api/fetch_generated` (não edite manualmente). Ele usa o mutator `@/app/_lib/fetch.ts`, que lê os cookies via `next/headers` — por isso **só funciona no server-side** (Server Components e Server Actions).
 
 ## Regras
 
 - **EVITE** transformar páginas inteiras em Client Components.
-- Prefira fazer o fetching de dados em Server Components sempre que possível.
-- **SEMPRE** Use as funções presentes em @lib/api/generated para fazer fetching de dados em Client Components.
-- **SEMPRE** use TanStack Query Query para fazer todo data fetching no client-side (Client Components) e, para isso, **SEMPRE** use os hooks presentes em @lib/api/generated.
-- Caso você precise de uma função que não está presente em @lib/api/generated, execute o comando `npx orval` para gerar os arquivos novamente. Caso a função ainda não esteja presente após a execução do comando, INTERROMPA a sua resposta e avise o usuário.
+- **SEMPRE** faça o fetching de dados em Server Components, usando as funções de `@/app/_lib/api/fetch_generated`, e passe os dados para Client Components via props.
+- **NUNCA** chame as funções de `@/app/_lib/api/fetch_generated` diretamente em Client Components.
+- Para mutations disparadas por Client Components, **SEMPRE** crie uma Server Action (`"use server"`, em um arquivo `actions.ts` ao lado da página) que chama a função gerada e depois usa `revalidatePath` nas rotas afetadas. Veja `app/workout/[workoutPlanId]/[workoutDayId]/actions.ts`.
+- As funções geradas retornam `{ status, data }`. **SEMPRE** verifique o `status` antes de usar `data`.
+- Caso você precise de uma função que não está presente em `@/app/_lib/api/fetch_generated`, execute o comando `npx orval` (com o backend rodando em `NEXT_PUBLIC_API_URL`) para gerar os arquivos novamente. Caso a função ainda não esteja presente após a execução do comando, INTERROMPA a sua resposta e avise o usuário.
 - Ao chamar o `authClient`, **NUNCA** o coloque dentro de um `try, catch`. **SEMPRE** faça o destructuring do `error` que vem do seu resultado e trate isso corretamente. Exemplo: `const { error } = await authClient.changePassword({})`
-- **SEMPRE** chame a variação síncrona da mutation ao usar hooks de @lib/api/generated. Nesses casos, **SEMPRE** lide com o casso de sucesso e erro por meio dos parâmetros `onError` e `onSuccess`. Exemplo:
+- O chat de IA (`app/_components/chat-drawer.tsx`) é a exceção: ele chama `${NEXT_PUBLIC_API_URL}/ai` diretamente do client com `useChat` + `DefaultChatTransport`, porque precisa de streaming.
 
-  ```tsx
-  const { mutateAsync: createGateway, isPending: isCreating } =
-    useCreateStorePaymentGatewayIntegration();
-
-  const onSubmit = (payload) => {
-    createCondition(
-      {
-        storeId,
-        data: payload,
-      },
-      {
-        onSuccess: () => {
-          toast.success("Configuração de frete criada com sucesso!");
-          queryClient.invalidateQueries({
-            queryKey: getGetStoreShippingCostConditionsQueryKey(storeId),
-          });
-          onClose();
-        },
-        onError: (error) => {
-          if (
-            error.response?.data.code === "ShippingCostConditionConflictError"
-          ) {
-            return toast.error(
-              "Já existe uma configuração de frete ativa para este período."
-            );
-          }
-          const errorMessage =
-            error?.response?.data?.message ||
-            "Erro ao criar configuração de frete.";
-          toast.error(errorMessage);
-        },
-      }
-    );
-  };
-  ```
-
-## Data Fetching: Server-side e Client-side
-
-- **PRIORIZE** fazer fetching de dados no server-side com o `fetch` e usar o resultado da resposta como `initialData` nos hooks gerados do TanStack Query.
-- Ao fazer data fetching no server-side, **SEMPRE** use as funções exportadas de @app/\_lib/api/fetch-generated/index.ts.
-- Ao fazer data-fetching no client-side, **SEMPRE** use os hooks exportados de @lib/api/rc-generated/index.ts.
-
-Exemplo:
+## Exemplo
 
 ```tsx
 // page.tsx (Server Component)
-import { getHomeDate } from "@/lib/api/fetch-generated";
+import dayjs from "dayjs";
+import { getHomeData } from "@/app/_lib/api/fetch_generated";
 
-const Home = async () => {
-  const data = await getHomeDate(new Date());
+export default async function Home() {
+  const response = await getHomeData(dayjs().format("YYYY-MM-DD"));
+  const homeData = response.status === 200 ? response.data : null;
 
-  return <ClientComponent data={data} />;
-};
+  return <ClientComponent data={homeData} />;
+}
+```
 
-export default Home;
+```ts
+// actions.ts (Server Action)
+"use server";
 
-// client-component.tsx (Client Component)
-import { useGetHomeDate } from "@/lib/api/rc-generated";
+import { revalidatePath } from "next/cache";
+import { startWorkoutSession } from "@/app/_lib/api/fetch_generated";
 
-export const ClientComponent = (props) => {
-  const result = useGetHomeDate(props.today, {
-    query: { initialData: props.data },
-  });
+export async function startSession(workoutPlanId: string, workoutDayId: string) {
+  const response = await startWorkoutSession(workoutPlanId, workoutDayId);
 
-  return <></>;
-};
+  if (response.status !== 201) {
+    return { error: true };
+  }
+
+  revalidatePath(`/workout/${workoutPlanId}/${workoutDayId}`);
+  return { error: false, sessionId: response.data.userWorkoutSessionId };
+}
+```
+
+```tsx
+// session-buttons.tsx (Client Component)
+"use client";
+
+import { useTransition } from "react";
+import { Button } from "@/components/ui/button";
+import { startSession } from "./actions";
+
+export function StartButton({ workoutPlanId, workoutDayId }: Props) {
+  const [isPending, startTransition] = useTransition();
+
+  return (
+    <Button
+      disabled={isPending}
+      onClick={() =>
+        startTransition(async () => {
+          const result = await startSession(workoutPlanId, workoutDayId);
+          if (result.error) {
+            // trate o erro (ex: mensagem para o usuário)
+          }
+        })
+      }
+    >
+      Iniciar treino
+    </Button>
+  );
+}
 ```

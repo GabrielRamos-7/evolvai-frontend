@@ -4,12 +4,11 @@
 - Quando necessário, crie componentes e funções reutilizáveis para reduzir a duplicidade de código.
 - **NUNCA** crie mais de um componente no mesmo arquivo. Cada componente deve ter seu próprio arquivo.
 - Antes de criar um novo componente, **SEMPRE** use Context7 para verificar se já existe um componente do shadcn/ui que possa ser utilizado. Caso exista, instale-o.
-- **SEMPRE** use o componente `Button` do shadcn/ui (`@/components/ui/button`) para botões. **NUNCA** use `<button>` nativo diretamente.
-
 ## Formulários
 
 - SEMPRE use Zod para validação de formulários.
 - Sempre use React Hook Form para criação e validação de formulários. SEMPRE use o componente @components/ui/form.tsx para criar formulários.
+- **Atenção:** `react-hook-form`, `@hookform/resolvers`, `zod` e o componente `form` do shadcn/ui ainda **não estão instalados**. Antes de criar o primeiro formulário, instale-os (`npm i react-hook-form @hookform/resolvers zod` e `npx shadcn@latest add form`).
 
 Exemplo de formulário:
 
@@ -63,13 +62,23 @@ export function ProfileForm() {
 
 ## Estilização
 
-- **NUNCA** use cores hard-coded do Tailwind (como `text-white`, `text-white/70`, `bg-black`, `bg-white`, `text-black`, `border-[#f1f1f1]`, `bg-[#2b54ff]`, `bg-[oklch(...)]` etc.). **SEMPRE** use as cores do tema definidas em @app/globals.css (ex: `text-background`, `text-background/70`, `bg-foreground`, `text-foreground`, `bg-primary`, `text-primary-foreground`, `border-border` etc.). Caso a cor necessária não exista no tema, crie uma nova variável CSS em @app/globals.css seguindo o padrão existente.
-- Antes de criar uma nova variável de cor, **SEMPRE** busque na documentação do shadcn/ui sobre theming e veja se realmente é necessário.
-- **SEMPRE** veja os componentes que podem ser reutilizados para construção de uma página em @components/ui/page.tsx.
+- **SEMPRE** veja os componentes que podem ser reutilizados em `@/components/ui/` e `@/app/_components/` antes de criar novos.
 
 ## Autenticação
 
-- **NUNCA** use middleware para verificação de autenticação. **SEMPRE** faça a verificação de sessão na própria página usando `authClient.useSession()`.
+- **NUNCA** use middleware para verificação de autenticação. **SEMPRE** faça a verificação de sessão no server-side, na própria página (Server Component), usando `authClient.getSession()` e repassando **apenas** o header `cookie`:
+
+  ```tsx
+  import { headers } from "next/headers";
+  import { redirect } from "next/navigation";
+  import { authClient } from "@/app/_lib/auth-client";
+
+  const session = await authClient.getSession({
+    fetchOptions: { headers: { cookie: (await headers()).get("cookie") ?? "" } },
+  });
+
+  if (!session.data?.user) redirect("/auth");
+  ```
 - Páginas protegidas devem redirecionar para `/auth` caso o usuário não esteja logado.
 - A página de login (`/auth`) deve redirecionar para `/` caso o usuário já esteja logado.
 
