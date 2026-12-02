@@ -94,6 +94,10 @@ In production, the frontend and API share a parent domain (`app.` / `api.` subdo
 
 `app/_components/chat-drawer.tsx` uses `useChat` with a `DefaultChatTransport` pointed at `${NEXT_PUBLIC_API_URL}/ai`. Messages render with Streamdown. Tool calls show as status chips via `TOOL_LABELS`, keyed by the backend tool names (`getUserTrainData`, `updateUserTrainData`, `getWorkoutPlans`, `createWorkoutPlan`), so keep those keys in sync with `routes/ai.ts` in the API. To open the chat from anywhere, use `useChatDrawer().openChat()` / `openChatWith(message)`.
 
+### Timezones
+
+Server components can't see the browser's timezone, so `app/_components/timezone-sync.tsx` (mounted in the root layout) stores it in a `tz` cookie and refreshes once when it is missing or changes. `app/_lib/timezone.ts` reads it (`getUserTimeZone()`, falls back to UTC) and provides `todayIn(timeZone)`. **Never** use `dayjs()` / `new Date()` to decide what "today" is in a server component; use `todayIn(await getUserTimeZone())` and pass it down as a prop. `app/_lib/fetch.ts` forwards the timezone to the API as an `x-timezone` header on every generated-client call.
+
 ### Rendering
 
 `app/layout.tsx` sets `export const dynamic = "force-dynamic"` because pages read cookies and session data per request. Static prerendering breaks the build.

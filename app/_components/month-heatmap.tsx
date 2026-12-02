@@ -7,13 +7,14 @@ type ConsistencyByDay = Record<string, { workoutDayCompleted: boolean; workoutDa
 interface MonthHeatmapProps {
     consistencyByDay: ConsistencyByDay
     month: string // YYYY-MM
+    today: string // YYYY-MM-DD, today in the user's timezone
 }
 
-export function MonthHeatmap({ consistencyByDay, month }: MonthHeatmapProps) {
+export function MonthHeatmap({ consistencyByDay, month, today }: MonthHeatmapProps) {
     const monthStart = dayjs(`${month}-01`).startOf("month")
     const daysInMonth = monthStart.daysInMonth()
     const leadingBlanks = monthStart.day() // 0 (Sun) .. 6 (Sat)
-    const todayKey = dayjs().format("YYYY-MM-DD")
+    const todayKey = today
 
     const cells: Array<{ kind: "blank"; key: string } | {
         kind: "day"

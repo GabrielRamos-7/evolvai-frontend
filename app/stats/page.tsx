@@ -6,6 +6,7 @@ import { Flame, ChevronLeft, ChevronRight, Dumbbell, Percent, Clock } from "luci
 import dayjs from "dayjs"
 import { authClient } from "../_lib/auth-client"
 import { getStats } from "../_lib/api/fetch_generated"
+import { getUserTimeZone, todayIn } from "../_lib/timezone"
 import { BottomNav } from "../_components/bottom-nav"
 import { MonthHeatmap } from "../_components/month-heatmap"
 
@@ -36,7 +37,10 @@ export default async function StatsPage({
 
     const { month } = await searchParams
 
-    const currentMonth = dayjs().startOf("month")
+    // "Today" in the user's timezone, not the server's.
+    const today = todayIn(await getUserTimeZone())
+
+    const currentMonth = dayjs(today).startOf("month")
     const valid = month && /^\d{4}-\d{2}$/.test(month)
     let active = valid ? dayjs(`${month}-01`).startOf("month") : currentMonth
     if (!active.isValid() || active.isAfter(currentMonth)) active = currentMonth
@@ -44,7 +48,7 @@ export default async function StatsPage({
 
     const from = active.startOf("month").format("YYYY-MM-DD")
     const to = isCurrentMonth
-        ? dayjs().format("YYYY-MM-DD")
+        ? today
         : active.endOf("month").format("YYYY-MM-DD")
 
     const response = await getStats({ from, to })
@@ -111,7 +115,7 @@ export default async function StatsPage({
                             </span>
                         )}
                     </div>
-                    <MonthHeatmap consistencyByDay={data?.consistencyByDay ?? {}} month={active.format("YYYY-MM")} />
+                    <MonthHeatmap consistencyByDay={data?.consistencyByDay ?? {}} month={active.format("YYYY-MM")} today={today} />
                 </div>
 
                 {/* Metrics */}

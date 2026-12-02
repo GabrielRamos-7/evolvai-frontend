@@ -2,8 +2,8 @@ import { redirect } from "next/navigation"
 import { headers } from "next/headers"
 import { Inter_Tight } from "next/font/google"
 import Image from "next/image"
-import dayjs from "dayjs"
 import { authClient } from "./_lib/auth-client"
+import { getUserTimeZone, todayIn } from "./_lib/timezone"
 import { getHomeData } from "./_lib/api/fetch_generated"
 import { BottomNav } from "./_components/bottom-nav"
 import { ConsistencyTracker } from "./_components/consistency-tracker"
@@ -19,7 +19,9 @@ export default async function Home() {
 
     if (!session.data?.user) redirect("/auth")
 
-    const homeResponse = await getHomeData(dayjs().format("YYYY-MM-DD"))
+    // "Today" in the user's timezone, not the server's.
+    const today = todayIn(await getUserTimeZone())
+    const homeResponse = await getHomeData(today)
     const homeData = homeResponse.status === 200 ? homeResponse.data : null
 
     const firstName = session.data.user.name?.split(" ")[0] ?? ""
@@ -60,6 +62,7 @@ export default async function Home() {
                     <ConsistencyTracker
                         consistencyByDay={homeData.consistencyByDay}
                         workoutStreak={homeData.workoutStreak}
+                        today={today}
                     />
                 </div>
             )}

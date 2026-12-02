@@ -1,4 +1,5 @@
 import { cookies } from 'next/headers';
+import { getUserTimeZone } from './timezone';
 // NOTE: Supports cases where `content-type` is other than `json`
 const getBody = <T>(c: Response | Request): Promise<T> => {
   const contentType = c.headers.get('content-type');
@@ -29,6 +30,8 @@ const getHeaders = async (headers?: HeadersInit): Promise<HeadersInit> => {
   return {
     ...headers,
     cookie: _cookies.toString(),
+    // The user's timezone, so the API computes "today" and session dates for them.
+    'x-timezone': await getUserTimeZone(),
   };
 };
 

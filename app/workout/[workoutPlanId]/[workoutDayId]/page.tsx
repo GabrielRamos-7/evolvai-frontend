@@ -3,17 +3,14 @@ import { headers } from "next/headers"
 import Link from "next/link"
 import Image from "next/image"
 import { Inter_Tight } from "next/font/google"
-import dayjs from "dayjs"
-import utc from "dayjs/plugin/utc"
 import { ChevronLeft, Clock, Dumbbell, Zap } from "lucide-react"
 import { authClient } from "@/app/_lib/auth-client"
 import { getWorkoutDay } from "@/app/_lib/api/fetch_generated"
+import { getUserTimeZone, todayIn } from "@/app/_lib/timezone"
 import { Badge } from "@/components/ui/badge"
 import { BottomNav } from "@/app/_components/bottom-nav"
 import { StartSessionButton, CompleteSessionButton, CompletedButton } from "./session-buttons"
 import { ExerciseHelpButton } from "@/app/_components/exercise-help-button"
-
-dayjs.extend(utc)
 
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
 
@@ -58,8 +55,9 @@ export default async function WorkoutDayPage({
 
     // A day is a weekly template: only today's sessions decide the button
     // state. Older sessions (previous weeks) must not mark it started/done.
-    // The API returns UTC dates, so compare against today in UTC.
-    const today = dayjs.utc().format("YYYY-MM-DD")
+    // The API returns each session's date in the user's timezone, so compare
+    // against today in that same timezone.
+    const today = todayIn(await getUserTimeZone())
     const todaySessions = workoutDay.sessions.filter((s) => s.startedAt === today)
     const activeSession = todaySessions.find((s) => !s.completedAt)
     const completedSession = todaySessions.find((s) => s.completedAt)

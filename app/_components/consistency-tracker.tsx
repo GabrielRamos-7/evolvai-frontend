@@ -1,16 +1,15 @@
 import { Flame } from "lucide-react"
 import Link from "next/link"
-import dayjs from "dayjs"
 
 const WEEK_DAY_LABELS = ["D", "S", "T", "Q", "Q", "S", "S"]
 
 interface ConsistencyTrackerProps {
     consistencyByDay: Record<string, { workoutDayCompleted: boolean; workoutDayStarted: boolean }>
     workoutStreak: number
+    today: string // YYYY-MM-DD, today in the user's timezone
 }
 
-export function ConsistencyTracker({ consistencyByDay, workoutStreak }: ConsistencyTrackerProps) {
-    const today = dayjs().format("YYYY-MM-DD")
+export function ConsistencyTracker({ consistencyByDay, workoutStreak, today }: ConsistencyTrackerProps) {
     const sortedDays = Object.keys(consistencyByDay).sort()
 
     return (

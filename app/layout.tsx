@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ChatDrawer } from "./_components/chat-drawer";
 import { ThemeProvider } from "./_components/theme-provider";
+import { TimezoneSync } from "./_components/timezone-sync";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -36,6 +37,7 @@ export default function RootLayout({
           <NuqsAdapter>
             {children}
             <ChatDrawer />
+            <TimezoneSync />
           </NuqsAdapter>
         </ThemeProvider>
       </body>
