@@ -21,6 +21,9 @@ const TOOL_LABELS: Record<string, string> = {
     "tool-updateUserTrainData": "Salvando seus dados...",
     "tool-getWorkoutPlans": "Buscando seus planos...",
     "tool-createWorkoutPlan": "Montando seu plano de treino...",
+    "tool-updateWorkoutPlan": "Atualizando seu plano...",
+    "tool-createWorkoutExercise": "Adicionando o exercício...",
+    "tool-updateWorkoutExercise": "Atualizando o exercício...",
 }
 
 function ToolStatus({ type, state }: { type: string; state?: string }) {
