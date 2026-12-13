@@ -44,8 +44,9 @@ There is no test setup.
 |-------|---------|
 | `/` | Home — today's workout, weekly consistency tracker, "Bora" button |
 | `/auth` | Google login |
-| `/workouts` | Active workout plan and its days |
-| `/workout/[workoutPlanId]/[workoutDayId]` | Workout day detail; start/complete session via server actions in `actions.ts` |
+| `/workouts` | Active workout plan and its days (Agenda). `?edit=1` shows a button per training day to turn it into a rest day |
+| `/workout/[workoutPlanId]/[workoutDayId]` | Workout day detail; start/complete session via server actions in `actions.ts`. `?edit=1` opens `WorkoutDayEditor` (rename the day, add exercises from the library / remove them) — a local draft saved in ONE `updateWorkoutDay` request (`saveWorkoutDay`); kept exercises are sent by `id` without `exerciseId` |
+| `/exercises` | The user's exercise library (`ExerciseLibraryManager`): search, filter by region then muscle, create/edit in a bottom drawer, delete. Actions in `app/exercises/actions.ts`; pt-BR labels and the region→muscle map in `app/_lib/exercise-labels.ts` (mirror of the API's `muscle-regions.ts`) |
 | `/stats` | Stats with monthly heatmap |
 | `/profile` | User training data (weight, height, age, body fat — all optional) |
 
@@ -92,7 +93,7 @@ In production, the frontend and API share a parent domain (`app.` / `api.` subdo
 
 ### AI Chat
 
-`app/_components/chat-drawer.tsx` uses `useChat` with a `DefaultChatTransport` pointed at `${NEXT_PUBLIC_API_URL}/ai`. Messages render with Streamdown. Tool calls show as status chips via `TOOL_LABELS`, keyed by the backend tool names (`getUserTrainData`, `updateUserTrainData`, `getWorkoutPlans`, `createWorkoutPlan`), so keep those keys in sync with `routes/ai.ts` in the API. To open the chat from anywhere, use `useChatDrawer().openChat()` / `openChatWith(message)`.
+`app/_components/chat-drawer.tsx` uses `useChat` with a `DefaultChatTransport` pointed at `${NEXT_PUBLIC_API_URL}/ai`. Messages render with Streamdown. Tool calls show as status chips via `TOOL_LABELS`, keyed by the backend tool names, so keep those keys in sync with `routes/ai.ts` in the API. To open the chat from anywhere, use `useChatDrawer().openChat()` / `openChatWith(message)`.
 
 ### Timezones
 
@@ -112,3 +113,7 @@ NEXT_PUBLIC_BASE_URL=http://localhost:3001  # This frontend's URL
 ## Git Conventions
 
 Use **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`), matching the API repo.
+
+## shadcn CLI gotcha
+
+`npx shadcn add` in this repo generates `import { cn } from "cn"` and installs an unrelated `cn` npm package. After adding a component, change the import to `@/lib/utils` and `npm uninstall cn`. Also answer **no** when it offers to overwrite `button.tsx` (it is customized).

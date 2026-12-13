@@ -2,6 +2,8 @@ import { redirect } from "next/navigation"
 import { headers } from "next/headers"
 import { Inter_Tight } from "next/font/google"
 import Image from "next/image"
+import Link from "next/link"
+import { ChevronRight, Dumbbell } from "lucide-react"
 import { authClient } from "./_lib/auth-client"
 import { getUserTimeZone, todayIn } from "./_lib/timezone"
 import { getHomeData } from "./_lib/api/fetch_generated"
@@ -83,6 +85,24 @@ export default async function Home() {
                     />
                 </div>
             )}
+
+            {/* Exercise library */}
+            <div className="mt-5 px-5">
+                <h2 className="mb-3 text-base font-semibold text-foreground">Meus exercícios</h2>
+                <Link
+                    href="/exercises"
+                    className="flex items-center gap-4 rounded-2xl border border-border p-4 active:bg-muted/60"
+                >
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <Dumbbell className="h-5 w-5" />
+                    </div>
+                    <div className="flex flex-1 flex-col">
+                        <span className="text-sm font-semibold text-foreground">Biblioteca de exercícios</span>
+                        <span className="text-xs text-muted-foreground">Veja, crie e edite seus exercícios</span>
+                    </div>
+                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                </Link>
+            </div>
 
             {/* Bottom Navigation */}
             <BottomNav />
