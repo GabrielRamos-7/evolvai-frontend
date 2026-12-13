@@ -69,7 +69,7 @@ export default async function WorkoutDayPage({
             <div className="flex flex-col gap-5 p-5">
                 {/* Header */}
                 <div className="flex items-center justify-between">
-                    <Link href="/">
+                    <Link href="/workouts">
                         <ChevronLeft className="h-6 w-6 text-foreground" />
                     </Link>
                     <h1 className="text-lg font-semibold text-foreground">
