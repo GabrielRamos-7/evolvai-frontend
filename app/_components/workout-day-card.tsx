@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { Clock, Dumbbell } from "lucide-react"
+import { MakeDayRestButton } from "./make-day-rest-button"
 
 interface WorkoutDayCardProps {
     name: string
@@ -12,6 +13,8 @@ interface WorkoutDayCardProps {
     coverImageUrl?: string
     workoutPlanId?: string
     workoutDayId?: string
+    // Edit mode: shows a button to turn the day into a rest day instead of linking to it.
+    editing?: boolean
 }
 
 const WEEKDAY_LABELS: Record<string, string> = {
@@ -43,6 +46,7 @@ export function WorkoutDayCard({
     coverImageUrl,
     workoutPlanId,
     workoutDayId,
+    editing = false,
 }: WorkoutDayCardProps) {
     if (isRest) {
         return (
@@ -68,10 +72,17 @@ export function WorkoutDayCard({
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
             <div className="absolute inset-0 flex flex-col justify-between p-4">
-                <div>
+                <div className="flex items-start justify-between">
                     <Badge className="bg-primary text-primary-foreground">
                         {WEEKDAY_LABELS[weekDay] ?? weekDay}
                     </Badge>
+                    {editing && workoutPlanId && workoutDayId && (
+                        <MakeDayRestButton
+                            workoutPlanId={workoutPlanId}
+                            workoutDayId={workoutDayId}
+                            dayName={name}
+                        />
+                    )}
                 </div>
                 <div className="flex flex-col gap-1.5">
                     <h3 className="text-lg font-semibold text-white">{name}</h3>
@@ -90,7 +101,8 @@ export function WorkoutDayCard({
         </div>
     )
 
-    if (workoutPlanId && workoutDayId) {
+    // In edit mode the card is not a link, so tapping the button does not navigate.
+    if (!editing && workoutPlanId && workoutDayId) {
         return <Link href={`/workout/${workoutPlanId}/${workoutDayId}`}>{card}</Link>
     }
 

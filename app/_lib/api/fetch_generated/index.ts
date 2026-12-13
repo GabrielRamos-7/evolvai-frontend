@@ -69,8 +69,8 @@ export const CreateWorkoutPlanBodyWorkoutDaysItemWeekDay = {
 export type CreateWorkoutPlanBodyWorkoutDaysItemExercisesItem = {
   /** @minimum 0 */
   order: number;
-  /** @minLength 1 */
-  name: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  exerciseId: string;
   /** @minimum 1 */
   sets: number;
   /** @minimum 1 */
@@ -194,6 +194,183 @@ export type GetWorkoutPlan500 = {
   code: string;
 };
 
+export type DeleteWorkoutPlan401 = {
+  error: string;
+  code: string;
+};
+
+export type DeleteWorkoutPlan404 = {
+  error: string;
+  code: string;
+};
+
+export type DeleteWorkoutPlan500 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutPlanBody = {
+  /** @minLength 1 */
+  name?: string;
+  isActive?: boolean;
+};
+
+export type UpdateWorkoutPlan200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  isActive: boolean;
+};
+
+export type UpdateWorkoutPlan401 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutPlan404 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutPlan500 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutDayBodyExercisesItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id?: string;
+  /**
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  order: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  exerciseId: string;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  sets: number;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  reps: number;
+  /**
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  weightInKilograms?: number;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  restTimeInSeconds: number;
+};
+
+export type UpdateWorkoutDayBody = {
+  /** @minLength 1 */
+  name?: string;
+  isRest?: boolean;
+  /**
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  estimatedDurationInSeconds?: number;
+  exercises?: UpdateWorkoutDayBodyExercisesItem[];
+};
+
+export type UpdateWorkoutDay200ExercisesItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  order: number;
+  name: string;
+  sets: number;
+  reps: number;
+  weightInKilograms: number;
+  restTimeInSeconds: number;
+};
+
+export type UpdateWorkoutDay200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  workoutPlanId: string;
+  name: string;
+  isRest: boolean;
+  estimatedDurationInSeconds: number;
+  exercises: UpdateWorkoutDay200ExercisesItem[];
+};
+
+export type UpdateWorkoutDay400 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutDay401 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutDay404 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutDay500 = {
+  error: string;
+  code: string;
+};
+
+export type GetWorkoutDay200ExercisesItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  order: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  workoutDayId: string;
+  sets: number;
+  reps: number;
+  restTimeInSeconds: number;
+};
+
+export type GetWorkoutDay200SessionsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  workoutDayId: string;
+  startedAt?: string;
+  completedAt?: string;
+};
+
+export type GetWorkoutDay200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  isRest: boolean;
+  coverImageUrl?: string;
+  estimatedDurationInSeconds: number;
+  weekDay: string;
+  exercises: GetWorkoutDay200ExercisesItem[];
+  sessions: GetWorkoutDay200SessionsItem[];
+};
+
+export type GetWorkoutDay401 = {
+  error: string;
+  code: string;
+};
+
+export type GetWorkoutDay404 = {
+  error: string;
+  code: string;
+};
+
+export type GetWorkoutDay500 = {
+  error: string;
+  code: string;
+};
+
 export type StartWorkoutSession201 = {
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   userWorkoutSessionId: string;
@@ -253,50 +430,123 @@ export type UpdateWorkoutSession500 = {
   code: string;
 };
 
-export type GetWorkoutDay200ExercisesItem = {
+export type CreateWorkoutExerciseBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  exerciseId: string;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  sets: number;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  reps: number;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  restTimeInSeconds: number;
+  /**
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  weightInKilograms?: number;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  order?: number;
+};
+
+export type CreateWorkoutExercise201 = {
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   id: string;
-  name: string;
-  order: number;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   workoutDayId: string;
+  name: string;
+  order: number;
   sets: number;
   reps: number;
+  weightInKilograms: number;
   restTimeInSeconds: number;
 };
 
-export type GetWorkoutDay200SessionsItem = {
+export type CreateWorkoutExercise400 = {
+  error: string;
+  code: string;
+};
+
+export type CreateWorkoutExercise401 = {
+  error: string;
+  code: string;
+};
+
+export type CreateWorkoutExercise404 = {
+  error: string;
+  code: string;
+};
+
+export type CreateWorkoutExercise500 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutExerciseBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  exerciseId?: string;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  order?: number;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  sets?: number;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  reps?: number;
+  /**
+   * @minimum 0
+   * @maximum 9007199254740991
+   */
+  weightInKilograms?: number;
+  /**
+   * @minimum 1
+   * @maximum 9007199254740991
+   */
+  restTimeInSeconds?: number;
+};
+
+export type UpdateWorkoutExercise200 = {
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   id: string;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   workoutDayId: string;
-  startedAt?: string;
-  completedAt?: string;
-};
-
-export type GetWorkoutDay200 = {
-  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
-  id: string;
   name: string;
-  isRest: boolean;
-  coverImageUrl?: string;
-  estimatedDurationInSeconds: number;
-  weekDay: string;
-  exercises: GetWorkoutDay200ExercisesItem[];
-  sessions: GetWorkoutDay200SessionsItem[];
+  order: number;
+  sets: number;
+  reps: number;
+  weightInKilograms: number;
+  restTimeInSeconds: number;
 };
 
-export type GetWorkoutDay401 = {
+export type UpdateWorkoutExercise401 = {
   error: string;
   code: string;
 };
 
-export type GetWorkoutDay404 = {
+export type UpdateWorkoutExercise404 = {
   error: string;
   code: string;
 };
 
-export type GetWorkoutDay500 = {
+export type UpdateWorkoutExercise500 = {
   error: string;
   code: string;
 };
@@ -360,7 +610,6 @@ export type GetStatsParams = {
    * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
    */
   to: string;
-  tz?: string;
 };
 
 export type GetStats200ConsistencyByDay = {
@@ -439,6 +688,462 @@ export type UpsertUserTrainData401 = {
 };
 
 export type UpsertUserTrainData500 = {
+  error: string;
+  code: string;
+};
+
+export type ListExercisesParams = {
+  region?: ListExercisesRegion;
+  muscle?: ListExercisesMuscle;
+  /**
+   * @minLength 1
+   */
+  q?: string;
+};
+
+export type ListExercisesRegion =
+  (typeof ListExercisesRegion)[keyof typeof ListExercisesRegion];
+
+export const ListExercisesRegion = {
+  CHEST: "CHEST",
+  BACK: "BACK",
+  SHOULDERS: "SHOULDERS",
+  ARMS: "ARMS",
+  LEGS: "LEGS",
+  CORE: "CORE",
+} as const;
+
+export type ListExercisesMuscle =
+  (typeof ListExercisesMuscle)[keyof typeof ListExercisesMuscle];
+
+export const ListExercisesMuscle = {
+  UPPER_CHEST: "UPPER_CHEST",
+  MID_CHEST: "MID_CHEST",
+  LOWER_CHEST: "LOWER_CHEST",
+  LATS: "LATS",
+  UPPER_BACK: "UPPER_BACK",
+  TRAPS: "TRAPS",
+  LOWER_BACK: "LOWER_BACK",
+  FRONT_DELTS: "FRONT_DELTS",
+  SIDE_DELTS: "SIDE_DELTS",
+  REAR_DELTS: "REAR_DELTS",
+  BICEPS: "BICEPS",
+  TRICEPS: "TRICEPS",
+  FOREARMS: "FOREARMS",
+  QUADS: "QUADS",
+  HAMSTRINGS: "HAMSTRINGS",
+  GLUTES: "GLUTES",
+  CALVES: "CALVES",
+  ADDUCTORS: "ADDUCTORS",
+  ABDUCTORS: "ABDUCTORS",
+  ABS: "ABS",
+  OBLIQUES: "OBLIQUES",
+} as const;
+
+export type ListExercises200ItemRegion =
+  (typeof ListExercises200ItemRegion)[keyof typeof ListExercises200ItemRegion];
+
+export const ListExercises200ItemRegion = {
+  CHEST: "CHEST",
+  BACK: "BACK",
+  SHOULDERS: "SHOULDERS",
+  ARMS: "ARMS",
+  LEGS: "LEGS",
+  CORE: "CORE",
+} as const;
+
+export type ListExercises200ItemMusclesItem =
+  (typeof ListExercises200ItemMusclesItem)[keyof typeof ListExercises200ItemMusclesItem];
+
+export const ListExercises200ItemMusclesItem = {
+  UPPER_CHEST: "UPPER_CHEST",
+  MID_CHEST: "MID_CHEST",
+  LOWER_CHEST: "LOWER_CHEST",
+  LATS: "LATS",
+  UPPER_BACK: "UPPER_BACK",
+  TRAPS: "TRAPS",
+  LOWER_BACK: "LOWER_BACK",
+  FRONT_DELTS: "FRONT_DELTS",
+  SIDE_DELTS: "SIDE_DELTS",
+  REAR_DELTS: "REAR_DELTS",
+  BICEPS: "BICEPS",
+  TRICEPS: "TRICEPS",
+  FOREARMS: "FOREARMS",
+  QUADS: "QUADS",
+  HAMSTRINGS: "HAMSTRINGS",
+  GLUTES: "GLUTES",
+  CALVES: "CALVES",
+  ADDUCTORS: "ADDUCTORS",
+  ABDUCTORS: "ABDUCTORS",
+  ABS: "ABS",
+  OBLIQUES: "OBLIQUES",
+} as const;
+
+export type ListExercises200ItemEquipment =
+  (typeof ListExercises200ItemEquipment)[keyof typeof ListExercises200ItemEquipment];
+
+export const ListExercises200ItemEquipment = {
+  BARBELL: "BARBELL",
+  DUMBBELL: "DUMBBELL",
+  MACHINE: "MACHINE",
+  CABLE: "CABLE",
+  BODYWEIGHT: "BODYWEIGHT",
+  SMITH: "SMITH",
+} as const;
+
+export type ListExercises200ItemMechanic =
+  (typeof ListExercises200ItemMechanic)[keyof typeof ListExercises200ItemMechanic];
+
+export const ListExercises200ItemMechanic = {
+  COMPOUND: "COMPOUND",
+  ISOLATION: "ISOLATION",
+} as const;
+
+export type ListExercises200Item = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  region: ListExercises200ItemRegion;
+  muscles: ListExercises200ItemMusclesItem[];
+  equipment: ListExercises200ItemEquipment;
+  mechanic: ListExercises200ItemMechanic;
+  isDefault: boolean;
+};
+
+export type ListExercises401 = {
+  error: string;
+  code: string;
+};
+
+export type ListExercises500 = {
+  error: string;
+  code: string;
+};
+
+export type CreateExerciseBodyRegion =
+  (typeof CreateExerciseBodyRegion)[keyof typeof CreateExerciseBodyRegion];
+
+export const CreateExerciseBodyRegion = {
+  CHEST: "CHEST",
+  BACK: "BACK",
+  SHOULDERS: "SHOULDERS",
+  ARMS: "ARMS",
+  LEGS: "LEGS",
+  CORE: "CORE",
+} as const;
+
+export type CreateExerciseBodyMusclesItem =
+  (typeof CreateExerciseBodyMusclesItem)[keyof typeof CreateExerciseBodyMusclesItem];
+
+export const CreateExerciseBodyMusclesItem = {
+  UPPER_CHEST: "UPPER_CHEST",
+  MID_CHEST: "MID_CHEST",
+  LOWER_CHEST: "LOWER_CHEST",
+  LATS: "LATS",
+  UPPER_BACK: "UPPER_BACK",
+  TRAPS: "TRAPS",
+  LOWER_BACK: "LOWER_BACK",
+  FRONT_DELTS: "FRONT_DELTS",
+  SIDE_DELTS: "SIDE_DELTS",
+  REAR_DELTS: "REAR_DELTS",
+  BICEPS: "BICEPS",
+  TRICEPS: "TRICEPS",
+  FOREARMS: "FOREARMS",
+  QUADS: "QUADS",
+  HAMSTRINGS: "HAMSTRINGS",
+  GLUTES: "GLUTES",
+  CALVES: "CALVES",
+  ADDUCTORS: "ADDUCTORS",
+  ABDUCTORS: "ABDUCTORS",
+  ABS: "ABS",
+  OBLIQUES: "OBLIQUES",
+} as const;
+
+export type CreateExerciseBodyEquipment =
+  (typeof CreateExerciseBodyEquipment)[keyof typeof CreateExerciseBodyEquipment];
+
+export const CreateExerciseBodyEquipment = {
+  BARBELL: "BARBELL",
+  DUMBBELL: "DUMBBELL",
+  MACHINE: "MACHINE",
+  CABLE: "CABLE",
+  BODYWEIGHT: "BODYWEIGHT",
+  SMITH: "SMITH",
+} as const;
+
+export type CreateExerciseBodyMechanic =
+  (typeof CreateExerciseBodyMechanic)[keyof typeof CreateExerciseBodyMechanic];
+
+export const CreateExerciseBodyMechanic = {
+  COMPOUND: "COMPOUND",
+  ISOLATION: "ISOLATION",
+} as const;
+
+export type CreateExerciseBody = {
+  /** @minLength 1 */
+  name: string;
+  region: CreateExerciseBodyRegion;
+  /** @minItems 1 */
+  muscles: CreateExerciseBodyMusclesItem[];
+  equipment: CreateExerciseBodyEquipment;
+  mechanic: CreateExerciseBodyMechanic;
+};
+
+export type CreateExercise201Region =
+  (typeof CreateExercise201Region)[keyof typeof CreateExercise201Region];
+
+export const CreateExercise201Region = {
+  CHEST: "CHEST",
+  BACK: "BACK",
+  SHOULDERS: "SHOULDERS",
+  ARMS: "ARMS",
+  LEGS: "LEGS",
+  CORE: "CORE",
+} as const;
+
+export type CreateExercise201MusclesItem =
+  (typeof CreateExercise201MusclesItem)[keyof typeof CreateExercise201MusclesItem];
+
+export const CreateExercise201MusclesItem = {
+  UPPER_CHEST: "UPPER_CHEST",
+  MID_CHEST: "MID_CHEST",
+  LOWER_CHEST: "LOWER_CHEST",
+  LATS: "LATS",
+  UPPER_BACK: "UPPER_BACK",
+  TRAPS: "TRAPS",
+  LOWER_BACK: "LOWER_BACK",
+  FRONT_DELTS: "FRONT_DELTS",
+  SIDE_DELTS: "SIDE_DELTS",
+  REAR_DELTS: "REAR_DELTS",
+  BICEPS: "BICEPS",
+  TRICEPS: "TRICEPS",
+  FOREARMS: "FOREARMS",
+  QUADS: "QUADS",
+  HAMSTRINGS: "HAMSTRINGS",
+  GLUTES: "GLUTES",
+  CALVES: "CALVES",
+  ADDUCTORS: "ADDUCTORS",
+  ABDUCTORS: "ABDUCTORS",
+  ABS: "ABS",
+  OBLIQUES: "OBLIQUES",
+} as const;
+
+export type CreateExercise201Equipment =
+  (typeof CreateExercise201Equipment)[keyof typeof CreateExercise201Equipment];
+
+export const CreateExercise201Equipment = {
+  BARBELL: "BARBELL",
+  DUMBBELL: "DUMBBELL",
+  MACHINE: "MACHINE",
+  CABLE: "CABLE",
+  BODYWEIGHT: "BODYWEIGHT",
+  SMITH: "SMITH",
+} as const;
+
+export type CreateExercise201Mechanic =
+  (typeof CreateExercise201Mechanic)[keyof typeof CreateExercise201Mechanic];
+
+export const CreateExercise201Mechanic = {
+  COMPOUND: "COMPOUND",
+  ISOLATION: "ISOLATION",
+} as const;
+
+export type CreateExercise201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  region: CreateExercise201Region;
+  muscles: CreateExercise201MusclesItem[];
+  equipment: CreateExercise201Equipment;
+  mechanic: CreateExercise201Mechanic;
+  isDefault: boolean;
+};
+
+export type CreateExercise400 = {
+  error: string;
+  code: string;
+};
+
+export type CreateExercise401 = {
+  error: string;
+  code: string;
+};
+
+export type CreateExercise500 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateExerciseBodyRegion =
+  (typeof UpdateExerciseBodyRegion)[keyof typeof UpdateExerciseBodyRegion];
+
+export const UpdateExerciseBodyRegion = {
+  CHEST: "CHEST",
+  BACK: "BACK",
+  SHOULDERS: "SHOULDERS",
+  ARMS: "ARMS",
+  LEGS: "LEGS",
+  CORE: "CORE",
+} as const;
+
+export type UpdateExerciseBodyMusclesItem =
+  (typeof UpdateExerciseBodyMusclesItem)[keyof typeof UpdateExerciseBodyMusclesItem];
+
+export const UpdateExerciseBodyMusclesItem = {
+  UPPER_CHEST: "UPPER_CHEST",
+  MID_CHEST: "MID_CHEST",
+  LOWER_CHEST: "LOWER_CHEST",
+  LATS: "LATS",
+  UPPER_BACK: "UPPER_BACK",
+  TRAPS: "TRAPS",
+  LOWER_BACK: "LOWER_BACK",
+  FRONT_DELTS: "FRONT_DELTS",
+  SIDE_DELTS: "SIDE_DELTS",
+  REAR_DELTS: "REAR_DELTS",
+  BICEPS: "BICEPS",
+  TRICEPS: "TRICEPS",
+  FOREARMS: "FOREARMS",
+  QUADS: "QUADS",
+  HAMSTRINGS: "HAMSTRINGS",
+  GLUTES: "GLUTES",
+  CALVES: "CALVES",
+  ADDUCTORS: "ADDUCTORS",
+  ABDUCTORS: "ABDUCTORS",
+  ABS: "ABS",
+  OBLIQUES: "OBLIQUES",
+} as const;
+
+export type UpdateExerciseBodyEquipment =
+  (typeof UpdateExerciseBodyEquipment)[keyof typeof UpdateExerciseBodyEquipment];
+
+export const UpdateExerciseBodyEquipment = {
+  BARBELL: "BARBELL",
+  DUMBBELL: "DUMBBELL",
+  MACHINE: "MACHINE",
+  CABLE: "CABLE",
+  BODYWEIGHT: "BODYWEIGHT",
+  SMITH: "SMITH",
+} as const;
+
+export type UpdateExerciseBodyMechanic =
+  (typeof UpdateExerciseBodyMechanic)[keyof typeof UpdateExerciseBodyMechanic];
+
+export const UpdateExerciseBodyMechanic = {
+  COMPOUND: "COMPOUND",
+  ISOLATION: "ISOLATION",
+} as const;
+
+export type UpdateExerciseBody = {
+  /** @minLength 1 */
+  name?: string;
+  region?: UpdateExerciseBodyRegion;
+  /** @minItems 1 */
+  muscles?: UpdateExerciseBodyMusclesItem[];
+  equipment?: UpdateExerciseBodyEquipment;
+  mechanic?: UpdateExerciseBodyMechanic;
+};
+
+export type UpdateExercise200Region =
+  (typeof UpdateExercise200Region)[keyof typeof UpdateExercise200Region];
+
+export const UpdateExercise200Region = {
+  CHEST: "CHEST",
+  BACK: "BACK",
+  SHOULDERS: "SHOULDERS",
+  ARMS: "ARMS",
+  LEGS: "LEGS",
+  CORE: "CORE",
+} as const;
+
+export type UpdateExercise200MusclesItem =
+  (typeof UpdateExercise200MusclesItem)[keyof typeof UpdateExercise200MusclesItem];
+
+export const UpdateExercise200MusclesItem = {
+  UPPER_CHEST: "UPPER_CHEST",
+  MID_CHEST: "MID_CHEST",
+  LOWER_CHEST: "LOWER_CHEST",
+  LATS: "LATS",
+  UPPER_BACK: "UPPER_BACK",
+  TRAPS: "TRAPS",
+  LOWER_BACK: "LOWER_BACK",
+  FRONT_DELTS: "FRONT_DELTS",
+  SIDE_DELTS: "SIDE_DELTS",
+  REAR_DELTS: "REAR_DELTS",
+  BICEPS: "BICEPS",
+  TRICEPS: "TRICEPS",
+  FOREARMS: "FOREARMS",
+  QUADS: "QUADS",
+  HAMSTRINGS: "HAMSTRINGS",
+  GLUTES: "GLUTES",
+  CALVES: "CALVES",
+  ADDUCTORS: "ADDUCTORS",
+  ABDUCTORS: "ABDUCTORS",
+  ABS: "ABS",
+  OBLIQUES: "OBLIQUES",
+} as const;
+
+export type UpdateExercise200Equipment =
+  (typeof UpdateExercise200Equipment)[keyof typeof UpdateExercise200Equipment];
+
+export const UpdateExercise200Equipment = {
+  BARBELL: "BARBELL",
+  DUMBBELL: "DUMBBELL",
+  MACHINE: "MACHINE",
+  CABLE: "CABLE",
+  BODYWEIGHT: "BODYWEIGHT",
+  SMITH: "SMITH",
+} as const;
+
+export type UpdateExercise200Mechanic =
+  (typeof UpdateExercise200Mechanic)[keyof typeof UpdateExercise200Mechanic];
+
+export const UpdateExercise200Mechanic = {
+  COMPOUND: "COMPOUND",
+  ISOLATION: "ISOLATION",
+} as const;
+
+export type UpdateExercise200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  region: UpdateExercise200Region;
+  muscles: UpdateExercise200MusclesItem[];
+  equipment: UpdateExercise200Equipment;
+  mechanic: UpdateExercise200Mechanic;
+  isDefault: boolean;
+};
+
+export type UpdateExercise400 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateExercise401 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateExercise404 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateExercise500 = {
+  error: string;
+  code: string;
+};
+
+export type DeleteExercise401 = {
+  error: string;
+  code: string;
+};
+
+export type DeleteExercise404 = {
+  error: string;
+  code: string;
+};
+
+export type DeleteExercise500 = {
   error: string;
   code: string;
 };
@@ -618,6 +1323,246 @@ export const getWorkoutPlan = async (
 };
 
 /**
+ * @summary Delete workout plan by id
+ */
+export type deleteWorkoutPlanResponse204 = {
+  data: unknown;
+  status: 204;
+};
+
+export type deleteWorkoutPlanResponse401 = {
+  data: DeleteWorkoutPlan401;
+  status: 401;
+};
+
+export type deleteWorkoutPlanResponse404 = {
+  data: DeleteWorkoutPlan404;
+  status: 404;
+};
+
+export type deleteWorkoutPlanResponse500 = {
+  data: DeleteWorkoutPlan500;
+  status: 500;
+};
+
+export type deleteWorkoutPlanResponseSuccess = deleteWorkoutPlanResponse204 & {
+  headers: Headers;
+};
+export type deleteWorkoutPlanResponseError = (
+  | deleteWorkoutPlanResponse401
+  | deleteWorkoutPlanResponse404
+  | deleteWorkoutPlanResponse500
+) & {
+  headers: Headers;
+};
+
+export type deleteWorkoutPlanResponse =
+  | deleteWorkoutPlanResponseSuccess
+  | deleteWorkoutPlanResponseError;
+
+export const getDeleteWorkoutPlanUrl = (workoutPlanId: string) => {
+  return `/workout-plans/${workoutPlanId}`;
+};
+
+export const deleteWorkoutPlan = async (
+  workoutPlanId: string,
+  options?: RequestInit,
+): Promise<deleteWorkoutPlanResponse> => {
+  return customFetch<deleteWorkoutPlanResponse>(
+    getDeleteWorkoutPlanUrl(workoutPlanId),
+    {
+      ...options,
+      method: "DELETE",
+    },
+  );
+};
+
+/**
+ * @summary Update workout plan by id
+ */
+export type updateWorkoutPlanResponse200 = {
+  data: UpdateWorkoutPlan200;
+  status: 200;
+};
+
+export type updateWorkoutPlanResponse401 = {
+  data: UpdateWorkoutPlan401;
+  status: 401;
+};
+
+export type updateWorkoutPlanResponse404 = {
+  data: UpdateWorkoutPlan404;
+  status: 404;
+};
+
+export type updateWorkoutPlanResponse500 = {
+  data: UpdateWorkoutPlan500;
+  status: 500;
+};
+
+export type updateWorkoutPlanResponseSuccess = updateWorkoutPlanResponse200 & {
+  headers: Headers;
+};
+export type updateWorkoutPlanResponseError = (
+  | updateWorkoutPlanResponse401
+  | updateWorkoutPlanResponse404
+  | updateWorkoutPlanResponse500
+) & {
+  headers: Headers;
+};
+
+export type updateWorkoutPlanResponse =
+  | updateWorkoutPlanResponseSuccess
+  | updateWorkoutPlanResponseError;
+
+export const getUpdateWorkoutPlanUrl = (workoutPlanId: string) => {
+  return `/workout-plans/${workoutPlanId}`;
+};
+
+export const updateWorkoutPlan = async (
+  workoutPlanId: string,
+  updateWorkoutPlanBody: UpdateWorkoutPlanBody,
+  options?: RequestInit,
+): Promise<updateWorkoutPlanResponse> => {
+  return customFetch<updateWorkoutPlanResponse>(
+    getUpdateWorkoutPlanUrl(workoutPlanId),
+    {
+      ...options,
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(updateWorkoutPlanBody),
+    },
+  );
+};
+
+/**
+ * @summary Update workout day by id
+ */
+export type updateWorkoutDayResponse200 = {
+  data: UpdateWorkoutDay200;
+  status: 200;
+};
+
+export type updateWorkoutDayResponse400 = {
+  data: UpdateWorkoutDay400;
+  status: 400;
+};
+
+export type updateWorkoutDayResponse401 = {
+  data: UpdateWorkoutDay401;
+  status: 401;
+};
+
+export type updateWorkoutDayResponse404 = {
+  data: UpdateWorkoutDay404;
+  status: 404;
+};
+
+export type updateWorkoutDayResponse500 = {
+  data: UpdateWorkoutDay500;
+  status: 500;
+};
+
+export type updateWorkoutDayResponseSuccess = updateWorkoutDayResponse200 & {
+  headers: Headers;
+};
+export type updateWorkoutDayResponseError = (
+  | updateWorkoutDayResponse400
+  | updateWorkoutDayResponse401
+  | updateWorkoutDayResponse404
+  | updateWorkoutDayResponse500
+) & {
+  headers: Headers;
+};
+
+export type updateWorkoutDayResponse =
+  | updateWorkoutDayResponseSuccess
+  | updateWorkoutDayResponseError;
+
+export const getUpdateWorkoutDayUrl = (
+  workoutPlanId: string,
+  workoutDayId: string,
+) => {
+  return `/workout-plans/${workoutPlanId}/days/${workoutDayId}`;
+};
+
+export const updateWorkoutDay = async (
+  workoutPlanId: string,
+  workoutDayId: string,
+  updateWorkoutDayBody: UpdateWorkoutDayBody,
+  options?: RequestInit,
+): Promise<updateWorkoutDayResponse> => {
+  return customFetch<updateWorkoutDayResponse>(
+    getUpdateWorkoutDayUrl(workoutPlanId, workoutDayId),
+    {
+      ...options,
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(updateWorkoutDayBody),
+    },
+  );
+};
+
+/**
+ * @summary Get workout day by id
+ */
+export type getWorkoutDayResponse200 = {
+  data: GetWorkoutDay200;
+  status: 200;
+};
+
+export type getWorkoutDayResponse401 = {
+  data: GetWorkoutDay401;
+  status: 401;
+};
+
+export type getWorkoutDayResponse404 = {
+  data: GetWorkoutDay404;
+  status: 404;
+};
+
+export type getWorkoutDayResponse500 = {
+  data: GetWorkoutDay500;
+  status: 500;
+};
+
+export type getWorkoutDayResponseSuccess = getWorkoutDayResponse200 & {
+  headers: Headers;
+};
+export type getWorkoutDayResponseError = (
+  | getWorkoutDayResponse401
+  | getWorkoutDayResponse404
+  | getWorkoutDayResponse500
+) & {
+  headers: Headers;
+};
+
+export type getWorkoutDayResponse =
+  | getWorkoutDayResponseSuccess
+  | getWorkoutDayResponseError;
+
+export const getGetWorkoutDayUrl = (
+  workoutPlanId: string,
+  workoutDayId: string,
+) => {
+  return `/workout-plans/${workoutPlanId}/days/${workoutDayId}`;
+};
+
+export const getWorkoutDay = async (
+  workoutPlanId: string,
+  workoutDayId: string,
+  options?: RequestInit,
+): Promise<getWorkoutDayResponse> => {
+  return customFetch<getWorkoutDayResponse>(
+    getGetWorkoutDayUrl(workoutPlanId, workoutDayId),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+/**
  * @summary Start Workout Session
  */
 export type startWorkoutSessionResponse201 = {
@@ -755,60 +1700,135 @@ export const updateWorkoutSession = async (
 };
 
 /**
- * @summary Get workout day by id
+ * @summary Create workout exercise
  */
-export type getWorkoutDayResponse200 = {
-  data: GetWorkoutDay200;
-  status: 200;
+export type createWorkoutExerciseResponse201 = {
+  data: CreateWorkoutExercise201;
+  status: 201;
 };
 
-export type getWorkoutDayResponse401 = {
-  data: GetWorkoutDay401;
+export type createWorkoutExerciseResponse400 = {
+  data: CreateWorkoutExercise400;
+  status: 400;
+};
+
+export type createWorkoutExerciseResponse401 = {
+  data: CreateWorkoutExercise401;
   status: 401;
 };
 
-export type getWorkoutDayResponse404 = {
-  data: GetWorkoutDay404;
+export type createWorkoutExerciseResponse404 = {
+  data: CreateWorkoutExercise404;
   status: 404;
 };
 
-export type getWorkoutDayResponse500 = {
-  data: GetWorkoutDay500;
+export type createWorkoutExerciseResponse500 = {
+  data: CreateWorkoutExercise500;
   status: 500;
 };
 
-export type getWorkoutDayResponseSuccess = getWorkoutDayResponse200 & {
-  headers: Headers;
-};
-export type getWorkoutDayResponseError = (
-  | getWorkoutDayResponse401
-  | getWorkoutDayResponse404
-  | getWorkoutDayResponse500
+export type createWorkoutExerciseResponseSuccess =
+  createWorkoutExerciseResponse201 & {
+    headers: Headers;
+  };
+export type createWorkoutExerciseResponseError = (
+  | createWorkoutExerciseResponse400
+  | createWorkoutExerciseResponse401
+  | createWorkoutExerciseResponse404
+  | createWorkoutExerciseResponse500
 ) & {
   headers: Headers;
 };
 
-export type getWorkoutDayResponse =
-  | getWorkoutDayResponseSuccess
-  | getWorkoutDayResponseError;
+export type createWorkoutExerciseResponse =
+  | createWorkoutExerciseResponseSuccess
+  | createWorkoutExerciseResponseError;
 
-export const getGetWorkoutDayUrl = (
+export const getCreateWorkoutExerciseUrl = (
   workoutPlanId: string,
   workoutDayId: string,
 ) => {
-  return `/workout-plans/${workoutPlanId}/days/${workoutDayId}`;
+  return `/workout-plans/${workoutPlanId}/days/${workoutDayId}/exercises`;
 };
 
-export const getWorkoutDay = async (
+export const createWorkoutExercise = async (
   workoutPlanId: string,
   workoutDayId: string,
+  createWorkoutExerciseBody: CreateWorkoutExerciseBody,
   options?: RequestInit,
-): Promise<getWorkoutDayResponse> => {
-  return customFetch<getWorkoutDayResponse>(
-    getGetWorkoutDayUrl(workoutPlanId, workoutDayId),
+): Promise<createWorkoutExerciseResponse> => {
+  return customFetch<createWorkoutExerciseResponse>(
+    getCreateWorkoutExerciseUrl(workoutPlanId, workoutDayId),
     {
       ...options,
-      method: "GET",
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(createWorkoutExerciseBody),
+    },
+  );
+};
+
+/**
+ * @summary Update workout exercise
+ */
+export type updateWorkoutExerciseResponse200 = {
+  data: UpdateWorkoutExercise200;
+  status: 200;
+};
+
+export type updateWorkoutExerciseResponse401 = {
+  data: UpdateWorkoutExercise401;
+  status: 401;
+};
+
+export type updateWorkoutExerciseResponse404 = {
+  data: UpdateWorkoutExercise404;
+  status: 404;
+};
+
+export type updateWorkoutExerciseResponse500 = {
+  data: UpdateWorkoutExercise500;
+  status: 500;
+};
+
+export type updateWorkoutExerciseResponseSuccess =
+  updateWorkoutExerciseResponse200 & {
+    headers: Headers;
+  };
+export type updateWorkoutExerciseResponseError = (
+  | updateWorkoutExerciseResponse401
+  | updateWorkoutExerciseResponse404
+  | updateWorkoutExerciseResponse500
+) & {
+  headers: Headers;
+};
+
+export type updateWorkoutExerciseResponse =
+  | updateWorkoutExerciseResponseSuccess
+  | updateWorkoutExerciseResponseError;
+
+export const getUpdateWorkoutExerciseUrl = (
+  workoutPlanId: string,
+  workoutDayId: string,
+  exerciseId: string,
+) => {
+  return `/workout-plans/${workoutPlanId}/days/${workoutDayId}/exercises/${exerciseId}`;
+};
+
+export const updateWorkoutExercise = async (
+  workoutPlanId: string,
+  workoutDayId: string,
+  exerciseId: string,
+  updateWorkoutExerciseBody: UpdateWorkoutExerciseBody,
+  options?: RequestInit,
+): Promise<updateWorkoutExerciseResponse> => {
+  return customFetch<updateWorkoutExerciseResponse>(
+    getUpdateWorkoutExerciseUrl(workoutPlanId, workoutDayId, exerciseId),
+    {
+      ...options,
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(updateWorkoutExerciseBody),
     },
   );
 };
@@ -1035,6 +2055,231 @@ export const postAi = async (
   return customFetch<postAiResponse>(getPostAiUrl(), {
     ...options,
     method: "POST",
+  });
+};
+
+/**
+ * @summary List the user's exercise library
+ */
+export type listExercisesResponse200 = {
+  data: ListExercises200Item[];
+  status: 200;
+};
+
+export type listExercisesResponse401 = {
+  data: ListExercises401;
+  status: 401;
+};
+
+export type listExercisesResponse500 = {
+  data: ListExercises500;
+  status: 500;
+};
+
+export type listExercisesResponseSuccess = listExercisesResponse200 & {
+  headers: Headers;
+};
+export type listExercisesResponseError = (
+  | listExercisesResponse401
+  | listExercisesResponse500
+) & {
+  headers: Headers;
+};
+
+export type listExercisesResponse =
+  | listExercisesResponseSuccess
+  | listExercisesResponseError;
+
+export const getListExercisesUrl = (params?: ListExercisesParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/exercises/?${stringifiedParams}`
+    : `/exercises/`;
+};
+
+export const listExercises = async (
+  params?: ListExercisesParams,
+  options?: RequestInit,
+): Promise<listExercisesResponse> => {
+  return customFetch<listExercisesResponse>(getListExercisesUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+/**
+ * @summary Create a custom exercise
+ */
+export type createExerciseResponse201 = {
+  data: CreateExercise201;
+  status: 201;
+};
+
+export type createExerciseResponse400 = {
+  data: CreateExercise400;
+  status: 400;
+};
+
+export type createExerciseResponse401 = {
+  data: CreateExercise401;
+  status: 401;
+};
+
+export type createExerciseResponse500 = {
+  data: CreateExercise500;
+  status: 500;
+};
+
+export type createExerciseResponseSuccess = createExerciseResponse201 & {
+  headers: Headers;
+};
+export type createExerciseResponseError = (
+  | createExerciseResponse400
+  | createExerciseResponse401
+  | createExerciseResponse500
+) & {
+  headers: Headers;
+};
+
+export type createExerciseResponse =
+  | createExerciseResponseSuccess
+  | createExerciseResponseError;
+
+export const getCreateExerciseUrl = () => {
+  return `/exercises/`;
+};
+
+export const createExercise = async (
+  createExerciseBody: CreateExerciseBody,
+  options?: RequestInit,
+): Promise<createExerciseResponse> => {
+  return customFetch<createExerciseResponse>(getCreateExerciseUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(createExerciseBody),
+  });
+};
+
+/**
+ * @summary Update an exercise
+ */
+export type updateExerciseResponse200 = {
+  data: UpdateExercise200;
+  status: 200;
+};
+
+export type updateExerciseResponse400 = {
+  data: UpdateExercise400;
+  status: 400;
+};
+
+export type updateExerciseResponse401 = {
+  data: UpdateExercise401;
+  status: 401;
+};
+
+export type updateExerciseResponse404 = {
+  data: UpdateExercise404;
+  status: 404;
+};
+
+export type updateExerciseResponse500 = {
+  data: UpdateExercise500;
+  status: 500;
+};
+
+export type updateExerciseResponseSuccess = updateExerciseResponse200 & {
+  headers: Headers;
+};
+export type updateExerciseResponseError = (
+  | updateExerciseResponse400
+  | updateExerciseResponse401
+  | updateExerciseResponse404
+  | updateExerciseResponse500
+) & {
+  headers: Headers;
+};
+
+export type updateExerciseResponse =
+  | updateExerciseResponseSuccess
+  | updateExerciseResponseError;
+
+export const getUpdateExerciseUrl = (exerciseId: string) => {
+  return `/exercises/${exerciseId}`;
+};
+
+export const updateExercise = async (
+  exerciseId: string,
+  updateExerciseBody: UpdateExerciseBody,
+  options?: RequestInit,
+): Promise<updateExerciseResponse> => {
+  return customFetch<updateExerciseResponse>(getUpdateExerciseUrl(exerciseId), {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(updateExerciseBody),
+  });
+};
+
+/**
+ * @summary Delete an exercise
+ */
+export type deleteExerciseResponse204 = {
+  data: unknown;
+  status: 204;
+};
+
+export type deleteExerciseResponse401 = {
+  data: DeleteExercise401;
+  status: 401;
+};
+
+export type deleteExerciseResponse404 = {
+  data: DeleteExercise404;
+  status: 404;
+};
+
+export type deleteExerciseResponse500 = {
+  data: DeleteExercise500;
+  status: 500;
+};
+
+export type deleteExerciseResponseSuccess = deleteExerciseResponse204 & {
+  headers: Headers;
+};
+export type deleteExerciseResponseError = (
+  | deleteExerciseResponse401
+  | deleteExerciseResponse404
+  | deleteExerciseResponse500
+) & {
+  headers: Headers;
+};
+
+export type deleteExerciseResponse =
+  | deleteExerciseResponseSuccess
+  | deleteExerciseResponseError;
+
+export const getDeleteExerciseUrl = (exerciseId: string) => {
+  return `/exercises/${exerciseId}`;
+};
+
+export const deleteExercise = async (
+  exerciseId: string,
+  options?: RequestInit,
+): Promise<deleteExerciseResponse> => {
+  return customFetch<deleteExerciseResponse>(getDeleteExerciseUrl(exerciseId), {
+    ...options,
+    method: "DELETE",
   });
 };
 

@@ -4,11 +4,13 @@ import { authClient } from "../_lib/auth-client";
 import { redirect } from "next/navigation";
 import { WorkoutDayCard } from "../_components/workout-day-card";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Trash2, Check } from "lucide-react";
 import { BottomNav } from "../_components/bottom-nav";
 
 
-export default async function WorkoutPlans(){
+export default async function WorkoutPlans({ searchParams }: { searchParams: Promise<{ edit?: string }> }){
+    const editing = (await searchParams).edit === "1"
+
     const session = await authClient.getSession({
         fetchOptions: { headers: { cookie: (await headers()).get("cookie") ?? "" } },
     })
@@ -28,7 +30,17 @@ export default async function WorkoutPlans(){
                 <h1 className="text-lg font-semibold text-foreground">
                     Treinos da Semana
                 </h1>
-                <div className="h-6 w-6" />
+                <Link
+                    href={editing ? "/workouts" : "/workouts?edit=1"}
+                    className="ml-auto"
+                    aria-label={editing ? "Concluir edição" : "Editar dias"}
+                >
+                    {editing ? (
+                        <Check className="h-6 w-6 text-primary" />
+                    ) : (
+                        <Trash2 className="h-6 w-6 text-foreground" />
+                    )}
+                </Link>
             </div>
 
             {activePlan ? (
@@ -45,6 +57,7 @@ export default async function WorkoutPlans(){
                             coverImageUrl={day.coverImageUrl}
                             workoutPlanId={activePlan.id}
                             workoutDayId={day.id}
+                            editing={editing}
                         />
                         </div>
                     ))}
