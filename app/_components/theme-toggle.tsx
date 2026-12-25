@@ -1,39 +1,37 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { IconTile } from "./icon-tile"
+
+const subscribe = () => () => {}
 
 export function ThemeToggle() {
     const { resolvedTheme, setTheme } = useTheme()
-    const [mounted, setMounted] = useState(false)
-
-    useEffect(() => setMounted(true), [])
-
-    const isDark = resolvedTheme === "dark"
+    // The theme is unknown on the server, so the first render stays neutral.
+    const mounted = useSyncExternalStore(subscribe, () => true, () => false)
+    const isDark = mounted && resolvedTheme === "dark"
 
     return (
         <button
             type="button"
+            role="switch"
+            aria-checked={isDark}
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="flex items-center justify-between rounded-xl border border-border p-4 text-left"
+            className="flex w-full items-center gap-4 rounded-3xl bg-card p-5 text-left shadow-card"
         >
-            <div className="flex items-center gap-2 text-muted-foreground">
-                {mounted && isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-                <span className="text-sm font-medium text-foreground">
-                    {mounted ? (isDark ? "Tema escuro" : "Tema claro") : "Tema"}
-                </span>
-            </div>
-            {/* Track */}
+            <IconTile icon={isDark ? Moon : Sun} tone={isDark ? "indigo" : "amber"} />
+            <span className="flex-1 font-medium">Tema escuro</span>
             <span
-                className={`relative h-6 w-11 rounded-full transition-colors ${
-                    mounted && isDark ? "bg-accent-orange" : "bg-muted"
-                }`}
+                className={cn("relative h-6 w-11 rounded-full transition-colors", isDark ? "bg-emerald-500" : "bg-muted")}
             >
                 <span
-                    className={`absolute top-0.5 h-5 w-5 rounded-full bg-background shadow transition-transform ${
-                        mounted && isDark ? "translate-x-[22px]" : "translate-x-0.5"
-                    }`}
+                    className={cn(
+                        "absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform",
+                        isDark && "translate-x-5",
+                    )}
                 />
             </span>
         </button>

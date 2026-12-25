@@ -1,7 +1,11 @@
-import { Flame } from "lucide-react"
+import { Check, ChevronRight, Flame } from "lucide-react"
 import Link from "next/link"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 
-const WEEK_DAY_LABELS = ["D", "S", "T", "Q", "Q", "S", "S"]
+const WEEK_DAY_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
 
 interface ConsistencyTrackerProps {
     consistencyByDay: Record<string, { workoutDayCompleted: boolean; workoutDayStarted: boolean }>
@@ -13,43 +17,67 @@ export function ConsistencyTracker({ consistencyByDay, workoutStreak, today }: C
     const sortedDays = Object.keys(consistencyByDay).sort()
 
     return (
-        <div className="flex flex-col gap-3 px-5">
-            <div className="flex items-center justify-between">
-                <h2 className="text-base font-semibold text-foreground">Consistência</h2>
-                <Link href="/stats" className="text-sm text-muted-foreground">Ver histórico</Link>
-            </div>
-            <div className="flex items-center gap-2">
-                <div className="flex flex-1 gap-1.5">
+        <Card className="animate-rise [animation-delay:80ms]">
+            <CardHeader>
+                <CardTitle>
+                    <h2>Consistência</h2>
+                </CardTitle>
+                <CardDescription>Sua semana de treinos</CardDescription>
+                <CardAction>
+                    <Badge variant="next" className="gap-1 text-sm">
+                        <Flame className="size-4!" aria-hidden />
+                        {workoutStreak} {workoutStreak === 1 ? "dia" : "dias"}
+                    </Badge>
+                </CardAction>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-4">
+                <ol className="grid grid-cols-7 gap-1.5 text-center text-xs font-medium">
                     {sortedDays.map((dateKey, i) => {
                         const day = consistencyByDay[dateKey]
                         const isToday = dateKey === today
-
-                        let squareClasses = "h-8 w-8 rounded-md border flex items-center justify-center text-xs font-medium "
-
-                        if (day.workoutDayCompleted) {
-                            squareClasses += "bg-accent-orange text-accent-orange-foreground border-accent-orange"
-                        } else if (day.workoutDayStarted) {
-                            squareClasses += "bg-accent-orange-light text-accent-orange-foreground border-accent-orange-light"
-                        } else {
-                            squareClasses += "bg-background text-muted-foreground border-border"
-                        }
-
-                        if (isToday) {
-                            squareClasses += " ring-2 ring-accent-orange"
-                        }
+                        const status = day.workoutDayCompleted
+                            ? "concluído"
+                            : day.workoutDayStarted
+                              ? "iniciado"
+                              : null
 
                         return (
-                            <div key={dateKey} className={squareClasses}>
-                                {WEEK_DAY_LABELS[i]}
-                            </div>
+                            <li
+                                key={dateKey}
+                                aria-current={isToday ? "date" : undefined}
+                                className={cn(
+                                    "flex flex-col items-center gap-0.5 rounded-xl py-2 ring-1",
+                                    isToday
+                                        ? "bg-primary text-primary-foreground ring-primary"
+                                        : "bg-tile text-stone-600 ring-border dark:text-stone-300",
+                                )}
+                            >
+                                <span>{WEEK_DAY_LABELS[i]}</span>
+                                <span className="text-sm font-semibold tracking-tight">{Number(dateKey.slice(-2))}</span>
+                                <span
+                                    className={cn(
+                                        "mt-1 flex size-4 items-center justify-center rounded-full",
+                                        day.workoutDayCompleted
+                                            ? "bg-emerald-500 text-white"
+                                            : day.workoutDayStarted
+                                              ? "bg-orange-400"
+                                              : "border border-current opacity-20",
+                                    )}
+                                >
+                                    {day.workoutDayCompleted && <Check className="size-3 stroke-3!" aria-hidden />}
+                                    {status && <span className="sr-only">{status}</span>}
+                                </span>
+                            </li>
                         )
                     })}
-                </div>
-                <div className="flex items-center gap-1">
-                    <Flame className="h-5 w-5 text-accent-orange" />
-                    <span className="text-base font-semibold text-foreground">{workoutStreak}</span>
-                </div>
-            </div>
-        </div>
+                </ol>
+                <Button asChild variant="outline">
+                    <Link href="/stats">
+                        Ver histórico
+                        <ChevronRight />
+                    </Link>
+                </Button>
+            </CardContent>
+        </Card>
     )
 }

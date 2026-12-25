@@ -1,28 +1,28 @@
 import { redirect } from "next/navigation"
 import { headers } from "next/headers"
 import Link from "next/link"
-import { Inter_Tight } from "next/font/google"
-import { Flame, ChevronLeft, ChevronRight, Dumbbell, Percent, Clock } from "lucide-react"
+import { Flame, ChevronLeft, ChevronRight, Dumbbell, Target, Clock } from "lucide-react"
 import dayjs from "dayjs"
 import { authClient } from "../_lib/auth-client"
 import { getStats } from "../_lib/api/fetch_generated"
 import { getUserTimeZone, todayIn } from "../_lib/timezone"
-import { BottomNav } from "../_components/bottom-nav"
+import { formatDuration } from "../_lib/format"
+import { Metric } from "../_components/metric"
+import { PageHeader } from "../_components/page-header"
+import { PageShell } from "../_components/page-shell"
+import { PhotoCard } from "../_components/photo-card"
+import { RingGauge } from "../_components/ring-gauge"
+import { StatCard } from "../_components/stat-card"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 import { MonthHeatmap } from "../_components/month-heatmap"
-
-const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
 
 const MONTH_NAMES_PT = [
     "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
     "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
 ]
-
-function formatDuration(seconds: number): string {
-    const h = Math.floor(seconds / 3600)
-    const m = Math.round((seconds % 3600) / 60)
-    if (h === 0) return `${m}min`
-    return m === 0 ? `${h}h` : `${h}h ${m}min`
-}
 
 export default async function StatsPage({
     searchParams,
@@ -55,97 +55,99 @@ export default async function StatsPage({
     const data = response.status === 200 ? response.data : null
 
     const streak = data?.workoutStreak ?? 0
-    const streakColor = streak === 0 ? "text-muted-foreground" : "text-accent-orange"
 
     const prevMonth = active.subtract(1, "month").format("YYYY-MM")
     const nextMonth = active.add(1, "month").format("YYYY-MM")
     const canGoNext = !isCurrentMonth
 
-    const metrics = data
-        ? [
-              { icon: Dumbbell, label: "Treinos concluídos", value: `${data.completedWorkoutsCount}`, full: false },
-              { icon: Percent, label: "Taxa de conclusão", value: `${Math.round(data.conclusionRate * 100)}%`, full: false },
-              { icon: Clock, label: "Tempo total", value: formatDuration(data.totalTimeInSeconds), full: true },
-          ]
-        : []
-
     return (
-        <div className={`flex min-h-screen flex-col bg-background pb-20 ${interTight.className}`}>
-            <div className="flex flex-col gap-6 p-5">
-                <h1 className="text-lg font-semibold text-foreground">Estatísticas</h1>
+        <PageShell>
+            <PageHeader title="Estatísticas" />
 
-                {/* Streak */}
-                <div className="flex flex-col items-center gap-1">
-                    <div className="flex items-center gap-2">
-                        <Flame className={`h-8 w-8 ${streakColor}`} />
-                        <span className={`text-4xl font-semibold ${streakColor}`}>{streak}</span>
-                    </div>
-                    <span className="text-xs font-medium uppercase text-muted-foreground">
+            <PhotoCard src="/gym-background5.jpg" className="h-44 animate-rise">
+                <Badge className="bg-stone-900/50 text-stone-100 backdrop-blur-sm">
+                    <Flame className={cn(streak > 0 && "text-amber-400")} aria-hidden />
+                    Sequência atual
+                </Badge>
+                <p className="text-5xl font-semibold tracking-tight tabular-nums">
+                    {streak}
+                    <span className="ml-2 text-base font-medium text-stone-200">
                         {streak === 1 ? "dia seguido" : "dias seguidos"}
                     </span>
-                </div>
+                </p>
+            </PhotoCard>
 
-                {/* Heatmap */}
-                <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between">
-                        <Link
-                            href={`/stats?month=${prevMonth}`}
-                            className="flex h-8 w-8 items-center justify-center text-foreground"
-                            aria-label="Mês anterior"
-                        >
-                            <ChevronLeft className="h-5 w-5" />
+            <Card className="animate-rise px-5 [animation-delay:80ms]">
+                <div className="flex items-center justify-between">
+                    <Button asChild variant="outline" size="icon-lg">
+                        <Link href={`/stats?month=${prevMonth}`} aria-label="Mês anterior">
+                            <ChevronLeft className="size-5" />
                         </Link>
-                        <span className="text-base font-semibold text-foreground">
-                            {MONTH_NAMES_PT[active.month()]} {active.year()}
-                        </span>
-                        {canGoNext ? (
-                            <Link
-                                href={`/stats?month=${nextMonth}`}
-                                className="flex h-8 w-8 items-center justify-center text-foreground"
-                                aria-label="Próximo mês"
-                            >
-                                <ChevronRight className="h-5 w-5" />
+                    </Button>
+                    <h2 className="text-lg font-semibold tracking-tight">
+                        {MONTH_NAMES_PT[active.month()]} {active.year()}
+                    </h2>
+                    {canGoNext ? (
+                        <Button asChild variant="outline" size="icon-lg">
+                            <Link href={`/stats?month=${nextMonth}`} aria-label="Próximo mês">
+                                <ChevronRight className="size-5" />
                             </Link>
-                        ) : (
-                            <span
-                                className="pointer-events-none flex h-8 w-8 items-center justify-center text-muted-foreground opacity-40"
-                                aria-hidden
-                            >
-                                <ChevronRight className="h-5 w-5" />
-                            </span>
-                        )}
-                    </div>
-                    <MonthHeatmap consistencyByDay={data?.consistencyByDay ?? {}} month={active.format("YYYY-MM")} today={today} />
+                        </Button>
+                    ) : (
+                        <Button variant="outline" size="icon-lg" disabled aria-label="Próximo mês">
+                            <ChevronRight className="size-5" />
+                        </Button>
+                    )}
                 </div>
+                <MonthHeatmap
+                    consistencyByDay={data?.consistencyByDay ?? {}}
+                    month={active.format("YYYY-MM")}
+                    today={today}
+                />
+            </Card>
 
-                {/* Metrics */}
-                {data ? (
-                    <div className="grid grid-cols-2 gap-3">
-                        {metrics.map((metric) => {
-                            const Icon = metric.icon
-                            return (
-                                <div
-                                    key={metric.label}
-                                    className={`flex flex-col gap-2 rounded-xl border border-border p-4 ${metric.full ? "col-span-2" : ""}`}
-                                >
-                                    <div className="flex items-center gap-2 text-muted-foreground">
-                                        <Icon className="h-4 w-4" />
-                                        <span className="text-xs font-medium uppercase">{metric.label}</span>
-                                    </div>
-                                    <span className="text-2xl font-semibold text-foreground">{metric.value}</span>
-                                </div>
-                            )
-                        })}
-                    </div>
-                ) : (
-                    <div className="flex flex-col items-center gap-1 rounded-xl border border-dashed border-border p-6 text-center">
-                        <p className="text-sm font-semibold text-foreground">Não foi possível carregar suas estatísticas</p>
-                        <p className="text-xs text-muted-foreground">Tente novamente mais tarde.</p>
-                    </div>
-                )}
-            </div>
-
-            <BottomNav />
-        </div>
+            {data ? (
+                <div className="grid grid-cols-2 gap-4">
+                    <StatCard
+                        label="Conclusão"
+                        icon={Target}
+                        iconClassName="text-rose-500"
+                        className="row-span-2 [animation-delay:160ms]"
+                    >
+                        <div className="mt-5 flex justify-center">
+                            <RingGauge
+                                value={data.conclusionRate}
+                                text={`${Math.round(data.conclusionRate * 100)}%`}
+                                caption="dos treinos"
+                            />
+                        </div>
+                    </StatCard>
+                    <StatCard
+                        label="Concluídos"
+                        icon={Dumbbell}
+                        iconClassName="text-blue-600 dark:text-blue-400"
+                        className="[animation-delay:220ms]"
+                    >
+                        <Metric
+                            value={`${data.completedWorkoutsCount}`}
+                            unit={data.completedWorkoutsCount === 1 ? "treino" : "treinos"}
+                        />
+                    </StatCard>
+                    <StatCard
+                        label="Tempo total"
+                        icon={Clock}
+                        iconClassName="text-indigo-600 dark:text-indigo-400"
+                        className="[animation-delay:280ms]"
+                    >
+                        <Metric value={formatDuration(data.totalTimeInSeconds)} />
+                    </StatCard>
+                </div>
+            ) : (
+                <Card className="items-center gap-1 px-5 text-center">
+                    <p className="font-medium">Não foi possível carregar suas estatísticas</p>
+                    <p className="text-sm text-muted-foreground">Tente novamente mais tarde.</p>
+                </Card>
+            )}
+        </PageShell>
     )
 }

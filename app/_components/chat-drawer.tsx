@@ -5,14 +5,12 @@ import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport, type UIMessage } from "ai"
 import { Dialog } from "radix-ui"
 import { Streamdown } from "streamdown"
-import { Inter_Tight } from "next/font/google"
 import { Sparkles, X, Send, Loader2, Check } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { IconTile } from "./icon-tile"
 import { cn } from "@/lib/utils"
 import { useChatDrawer } from "../_lib/use-chat-drawer"
-
-const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
 
 const SUGGESTIONS = ["Criar plano de treino", "Atual plano de treino"] as const
 
@@ -30,8 +28,8 @@ function ToolStatus({ type, state }: { type: string; state?: string }) {
     const label = TOOL_LABELS[type] ?? "Trabalhando..."
     const done = state === "output-available"
     return (
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            {done ? <Check className="h-3 w-3" /> : <Loader2 className="h-3 w-3 animate-spin" />}
+        <div className="flex w-fit items-center gap-1.5 rounded-full bg-tile px-2.5 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border">
+            {done ? <Check className="size-3 text-emerald-600 dark:text-emerald-400" /> : <Loader2 className="h-3 w-3 animate-spin" />}
             <span>{label}</span>
         </div>
     )
@@ -59,7 +57,7 @@ function ChatMessage({ message }: { message: UIMessage }) {
                             "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm",
                             isUser
                                 ? "rounded-br-sm bg-primary text-primary-foreground"
-                                : "rounded-bl-sm bg-muted text-foreground"
+                                : "rounded-bl-sm bg-tile text-foreground ring-1 ring-border"
                         )}
                     >
                         {textParts.map((part, i) =>
@@ -120,21 +118,23 @@ export function ChatDrawer() {
     return (
         <Dialog.Root open={chatOpen} onOpenChange={setOpen}>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+                <Dialog.Overlay className="fixed inset-0 z-[60] bg-stone-950/50 backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
                 <Dialog.Content
-                    className={`fixed inset-x-0 bottom-0 z-[70] mx-auto flex h-[85vh] w-full max-w-[402px] flex-col rounded-t-2xl border border-border bg-background shadow-xl outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom ${interTight.className}`}
+                    className="fixed inset-x-0 bottom-0 z-[70] mx-auto flex h-[85vh] w-full max-w-lg flex-col rounded-t-3xl bg-card shadow-media outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
                 >
                     {/* Header */}
                     <div className="flex items-center justify-between border-b border-border px-5 py-4">
-                        <Dialog.Title className="flex items-center gap-2 text-base font-semibold text-foreground">
-                            <Sparkles className="h-5 w-5 text-accent-orange" />
+                        <Dialog.Title className="flex items-center gap-3 text-xl font-semibold tracking-tight">
+                            <IconTile icon={Sparkles} tone="amber" />
                             Assistente
                         </Dialog.Title>
                         <Dialog.Description className="sr-only">
                             Chat com o personal trainer virtual
                         </Dialog.Description>
-                        <Dialog.Close className="text-muted-foreground transition-colors hover:text-foreground">
-                            <X className="h-5 w-5" />
+                        <Dialog.Close asChild>
+                            <Button variant="ghost" size="icon-lg" className="text-muted-foreground" aria-label="Fechar">
+                                <X className="size-5" />
+                            </Button>
                         </Dialog.Close>
                     </div>
 
@@ -143,7 +143,7 @@ export function ChatDrawer() {
                         {messages.length === 0 ? (
                             <div className="mt-auto flex flex-col gap-3 pb-2">
                                 <div className="flex justify-start">
-                                    <div className="max-w-[85%] rounded-2xl rounded-bl-sm bg-muted px-4 py-2.5 text-sm text-foreground">
+                                    <div className="max-w-[85%] rounded-2xl rounded-bl-sm bg-tile px-4 py-2.5 ring-1 ring-border text-sm text-foreground">
                                         Vamos organizar seu treino? 💪
                                     </div>
                                 </div>
@@ -153,7 +153,7 @@ export function ChatDrawer() {
                                             key={s}
                                             type="button"
                                             onClick={() => sendMessage({ text: s })}
-                                            className="rounded-full border border-border bg-background px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                                            className="rounded-xl border border-border bg-tile px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                                         >
                                             {s}
                                         </button>
@@ -165,7 +165,7 @@ export function ChatDrawer() {
                         )}
                         {status === "submitted" && (
                             <div className="flex justify-start">
-                                <div className="flex items-center gap-2 rounded-2xl rounded-bl-sm bg-muted px-4 py-2.5 text-sm text-muted-foreground">
+                                <div className="flex items-center gap-2 rounded-2xl rounded-bl-sm bg-tile px-4 py-2.5 ring-1 ring-border text-sm text-muted-foreground">
                                     <Loader2 className="h-4 w-4 animate-spin" />
                                 </div>
                             </div>
@@ -195,7 +195,8 @@ export function ChatDrawer() {
                             type="submit"
                             size="icon"
                             disabled={!canSend}
-                            className="bg-accent-orange text-accent-orange-foreground hover:bg-accent-orange/90"
+                            aria-label="Enviar"
+                            className="size-11"
                         >
                             <Send className="h-4 w-4" />
                         </Button>

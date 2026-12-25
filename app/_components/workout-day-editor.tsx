@@ -2,9 +2,11 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import { Plus, X, Zap } from "lucide-react"
+import { Plus, X, Timer } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Card } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import type { LibraryExercise } from "@/app/_lib/exercise-labels"
 import { saveWorkoutDay } from "@/app/workout/[workoutPlanId]/[workoutDayId]/actions"
@@ -105,32 +107,31 @@ export function WorkoutDayEditor({
 
     return (
         <>
-            <div className="flex flex-col gap-2">
+            <Card className="gap-2 px-5">
                 <Label htmlFor="workout-day-name">Nome do treino</Label>
                 <Input
                     id="workout-day-name"
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     placeholder="Ex: Superior A - Peito e Costas"
-                    className="h-11"
                 />
-            </div>
+            </Card>
 
-            <div className="flex flex-col gap-3">
-                <h2 className="text-sm font-semibold text-muted-foreground">Exercícios ({exercises.length})</h2>
+            <Card className="gap-3 px-5">
+                <h2 className="mb-2 text-xl font-semibold tracking-tight">Exercícios ({exercises.length})</h2>
 
                 {exercises.map((exercise) => (
                     <div
                         key={exercise.key}
-                        className="flex items-center gap-2 rounded-xl border border-border py-3 pl-4 pr-2"
+                        className="flex items-center gap-2 rounded-2xl bg-tile py-3 pl-4 pr-2 ring-1 ring-border"
                     >
                         <div className="flex flex-1 flex-col gap-1">
-                            <p className="text-base font-semibold text-foreground">{exercise.name}</p>
-                            <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                            <p className="font-medium">{exercise.name}</p>
+                            <span className="flex items-center gap-1 text-sm text-muted-foreground">
                                 {exercise.sets} séries × {exercise.reps} reps ·
-                                <Zap className="h-3 w-3" />
+                                <Timer className="h-3 w-3" />
                                 {exercise.restTimeInSeconds}s
-                                {!exercise.id && <span className="ml-1 font-semibold text-primary">Novo</span>}
+                                {!exercise.id && <Badge variant="next" className="ml-1">Novo</Badge>}
                             </span>
                         </div>
                         <Button
@@ -147,7 +148,7 @@ export function WorkoutDayEditor({
 
                 <Button
                     variant="outline"
-                    className="h-12 rounded-xl border-dashed"
+                    className="h-12 border-dashed"
                     onClick={() => setPickerOpen(true)}
                 >
                     <Plus />
@@ -160,25 +161,25 @@ export function WorkoutDayEditor({
                         dia em descanso.
                     </p>
                 )}
-            </div>
+            </Card>
 
-            {/* Covers the bottom navigation while editing, so Save/Cancel are always in reach. */}
-            <div className="fixed inset-x-0 bottom-0 z-60 border-t border-border bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            {/* Takes the place of the bottom navigation while editing, so Save/Cancel are always in reach. */}
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 px-4 pt-3 backdrop-blur-xl pb-[max(0.75rem,env(safe-area-inset-bottom))]">
                 {hasError && (
                     <p className="mb-2 text-center text-sm text-destructive">
                         Não foi possível salvar. Tente novamente.
                     </p>
                 )}
-                <div className="mx-auto flex max-w-[402px] gap-3">
+                <div className="mx-auto flex max-w-lg gap-3">
                     <Button
                         variant="outline"
-                        className="h-12 flex-1 rounded-full"
+                        className="h-12 flex-1"
                         onClick={cancel}
                         disabled={isPending}
                     >
                         Cancelar
                     </Button>
-                    <Button className="h-12 flex-1 rounded-full" onClick={save} disabled={!canSave}>
+                    <Button className="h-12 flex-1" onClick={save} disabled={!canSave}>
                         {isPending ? "Salvando..." : "Salvar"}
                     </Button>
                 </div>

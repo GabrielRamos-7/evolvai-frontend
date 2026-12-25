@@ -1,6 +1,8 @@
 "use client"
 
 import { useTransition } from "react"
+import { Check, Play } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { startSession, completeSession } from "./actions"
 
 interface StartSessionButtonProps {
@@ -12,13 +14,14 @@ export function StartSessionButton({ workoutPlanId, workoutDayId }: StartSession
     const [isPending, startTransition] = useTransition()
 
     return (
-        <button
+        <Button
             disabled={isPending}
             onClick={() => startTransition(async () => { await startSession(workoutPlanId, workoutDayId) })}
-            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+            className="h-11 rounded-full bg-white px-5 text-stone-900 shadow-md hover:bg-stone-100"
         >
-            {isPending ? "Iniciando..." : "Iniciar Treino"}
-        </button>
+            <Play />
+            {isPending ? "Iniciando..." : "Iniciar"}
+        </Button>
     )
 }
 
@@ -32,23 +35,27 @@ export function CompleteSessionButton({ workoutPlanId, workoutDayId, sessionId }
     const [isPending, startTransition] = useTransition()
 
     return (
-        <button
+        <Button
             disabled={isPending}
             onClick={() => startTransition(async () => { await completeSession(workoutPlanId, workoutDayId, sessionId) })}
-            className="w-full rounded-full border border-border py-3 text-sm font-semibold text-foreground disabled:opacity-50"
+            size="lg"
+            className="w-full"
         >
+            <Check />
             {isPending ? "Finalizando..." : "Marcar como concluído"}
-        </button>
+        </Button>
     )
 }
 
 export function CompletedButton() {
     return (
-        <button
+        <Button
             disabled
-            className="w-full rounded-full border border-border py-3 text-sm font-semibold text-muted-foreground"
+            size="lg"
+            className="w-full bg-emerald-100 text-emerald-700 disabled:opacity-100 dark:bg-emerald-500/15 dark:text-emerald-300"
         >
+            <Check />
             Concluído
-        </button>
+        </Button>
     )
 }

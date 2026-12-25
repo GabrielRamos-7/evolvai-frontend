@@ -1,39 +1,21 @@
 import { redirect } from "next/navigation"
 import { headers } from "next/headers"
 import Link from "next/link"
-import Image from "next/image"
-import { Inter_Tight } from "next/font/google"
-import { ChevronLeft, Clock, Dumbbell, Pencil, Zap } from "lucide-react"
+import { Pencil, Timer } from "lucide-react"
 import { authClient } from "@/app/_lib/auth-client"
 import { getWorkoutDay, listExercises } from "@/app/_lib/api/fetch_generated"
 import { getUserTimeZone, todayIn } from "@/app/_lib/timezone"
 import { Badge } from "@/components/ui/badge"
-import { BottomNav } from "@/app/_components/bottom-nav"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { formatDuration, WEEKDAY_LABELS } from "@/app/_lib/format"
+import { PageHeader } from "@/app/_components/page-header"
+import { PageShell } from "@/app/_components/page-shell"
+import { PhotoCard } from "@/app/_components/photo-card"
+import { WorkoutMeta } from "@/app/_components/workout-meta"
 import { StartSessionButton, CompleteSessionButton, CompletedButton } from "./session-buttons"
 import { ExerciseHelpButton } from "@/app/_components/exercise-help-button"
 import { WorkoutDayEditor } from "@/app/_components/workout-day-editor"
-
-const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
-
-const WEEKDAY_LABELS: Record<string, string> = {
-    MONDAY: "Segunda",
-    TUESDAY: "Terça",
-    WEDNESDAY: "Quarta",
-    THURSDAY: "Quinta",
-    FRIDAY: "Sexta",
-    SATURDAY: "Sábado",
-    SUNDAY: "Domingo",
-}
-
-function formatDuration(seconds: number): string {
-    const minutes = Math.floor(seconds / 60)
-    if (minutes >= 60) {
-        const hours = Math.floor(minutes / 60)
-        const remainingMinutes = minutes % 60
-        return remainingMinutes > 0 ? `${hours}h ${remainingMinutes}min` : `${hours}h`
-    }
-    return `${minutes}min`
-}
 
 export default async function WorkoutDayPage({
     params,
@@ -74,148 +56,103 @@ export default async function WorkoutDayPage({
     const libraryResponse = wantsEdit && canEdit ? await listExercises() : null
     const library = libraryResponse?.status === 200 ? libraryResponse.data : null
     const editing = !!library
+    const weekDayLabel = WEEKDAY_LABELS[workoutDay.weekDay] ?? workoutDay.weekDay
     const sortedExercises = [...workoutDay.exercises].sort((a, b) => a.order - b.order)
 
     return (
-        <div className={`flex min-h-screen flex-col bg-background ${editing ? "pb-28" : "pb-20"} ${interTight.className}`}>
-            <div className="flex flex-col gap-5 p-5">
-                {/* Header */}
-                <div className="flex items-center justify-between">
-                    {/* While editing, back leaves edit mode and returns to this workout. */}
-                    <Link
-                        href={editing ? `/workout/${workoutPlanId}/${workoutDayId}` : "/workouts"}
-                        aria-label="Voltar"
-                    >
-                        <ChevronLeft className="h-6 w-6 text-foreground" />
-                    </Link>
-                    <h1 className="text-lg font-semibold text-foreground">
-                        {editing
-                            ? "Editar treino"
-                            : hasStarted
-                              ? "Treino de Hoje"
-                              : WEEKDAY_LABELS[workoutDay.weekDay] ?? workoutDay.weekDay}
-                    </h1>
-                    {canEdit && !editing ? (
-                        <Link
-                            href={`/workout/${workoutPlanId}/${workoutDayId}?edit=1`}
-                            aria-label="Editar treino"
-                            className="-m-2 p-2"
-                        >
-                            <Pencil className="h-5 w-5 text-foreground" />
-                        </Link>
-                    ) : (
-                        <div className="h-6 w-6" />
-                    )}
-                </div>
+        <PageShell showNav={!editing}>
+            {/* While editing, back leaves edit mode and returns to this workout. */}
+            <PageHeader
+                title={editing ? "Editar treino" : hasStarted ? "Treino de Hoje" : weekDayLabel}
+                backHref={editing ? `/workout/${workoutPlanId}/${workoutDayId}` : "/workouts"}
+                action={
+                    canEdit && !editing ? (
+                        <Button asChild variant="outline" size="icon-lg">
+                            <Link href={`/workout/${workoutPlanId}/${workoutDayId}?edit=1`} aria-label="Editar treino">
+                                <Pencil />
+                            </Link>
+                        </Button>
+                    ) : undefined
+                }
+            />
 
-                {/* Workout Card */}
-                <div className="relative h-[200px] w-full overflow-hidden rounded-xl">
-                    {workoutDay.coverImageUrl ? (
-                        <Image
-                            src={workoutDay.coverImageUrl}
-                            alt={workoutDay.name}
-                            fill
-                            className="object-cover"
-                            unoptimized
+            <PhotoCard src={workoutDay.coverImageUrl} alt={workoutDay.name} unoptimized className="h-64 animate-rise">
+                <div className="flex gap-1.5">
+                    <Badge className="bg-stone-900/50 text-stone-100 backdrop-blur-sm">{weekDayLabel}</Badge>
+                    {hasCompleted ? (
+                        <Badge className="bg-emerald-100 text-emerald-700">Concluído</Badge>
+                    ) : hasStarted ? (
+                        <Badge className="bg-orange-100 text-orange-700">Em andamento</Badge>
+                    ) : null}
+                </div>
+                <div className="flex items-end justify-between gap-4">
+                    <div className="min-w-0">
+                        <h2 className="text-2xl font-semibold tracking-tight">{workoutDay.name}</h2>
+                        <WorkoutMeta
+                            duration={formatDuration(workoutDay.estimatedDurationInSeconds)}
+                            exercisesCount={workoutDay.exercises.length}
                         />
-                    ) : (
-                        <div className="absolute inset-0 bg-black" />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                    <div className="absolute inset-0 flex flex-col justify-between p-5">
-                        <div>
-                            <Badge className="gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold uppercase text-white backdrop-blur-sm">
-                                <span className="text-xs">{WEEKDAY_LABELS[workoutDay.weekDay] ?? workoutDay.weekDay}</span>
-                            </Badge>
-                        </div>
-                        <div className="flex items-end justify-between">
-                            <div className="flex flex-col gap-2">
-                                <h2 className="text-2xl font-semibold leading-tight text-white">
-                                    {workoutDay.name}
-                                </h2>
-                                <div className="flex items-center gap-2">
-                                    <div className="flex items-center gap-1 text-white/70">
-                                        <Clock className="h-3.5 w-3.5" />
-                                        <span className="text-xs">{formatDuration(workoutDay.estimatedDurationInSeconds)}</span>
-                                    </div>
-                                    <div className="flex items-center gap-1 text-white/70">
-                                        <Dumbbell className="h-3.5 w-3.5" />
-                                        <span className="text-xs">{workoutDay.exercises.length} exercícios</span>
-                                    </div>
-                                </div>
-                            </div>
-                            {!editing && !hasStarted && !hasCompleted && (
-                                <StartSessionButton
-                                    workoutPlanId={workoutPlanId}
-                                    workoutDayId={workoutDayId}
-                                />
-                            )}
-                        </div>
                     </div>
+                    {!editing && !hasStarted && !hasCompleted && (
+                        <StartSessionButton workoutPlanId={workoutPlanId} workoutDayId={workoutDayId} />
+                    )}
                 </div>
+            </PhotoCard>
 
-                {editing ? (
-                    <WorkoutDayEditor
-                        workoutPlanId={workoutPlanId}
-                        workoutDayId={workoutDayId}
-                        initialName={workoutDay.name}
-                        initialExercises={sortedExercises.map(({ id, name, sets, reps, restTimeInSeconds }) => ({
-                            id,
-                            name,
-                            sets,
-                            reps,
-                            restTimeInSeconds,
-                        }))}
-                        library={library}
-                    />
-                ) : (
-                    <>
-                        {/* Exercises List */}
-                        <div className="flex flex-col gap-3">
-                            {sortedExercises.map((exercise) => (
+            {editing ? (
+                <WorkoutDayEditor
+                    workoutPlanId={workoutPlanId}
+                    workoutDayId={workoutDayId}
+                    initialName={workoutDay.name}
+                    initialExercises={sortedExercises.map(({ id, name, sets, reps, restTimeInSeconds }) => ({
+                        id,
+                        name,
+                        sets,
+                        reps,
+                        restTimeInSeconds,
+                    }))}
+                    library={library}
+                />
+            ) : (
+                <>
+                    {sortedExercises.length > 0 && (
+                        <Card className="animate-rise gap-3 px-5 [animation-delay:80ms]">
+                            <h2 className="mb-2 text-xl font-semibold tracking-tight">Exercícios</h2>
+                            {sortedExercises.map((exercise, i) => (
                                 <div
                                     key={exercise.id}
-                                    className="flex items-start justify-between rounded-xl border border-border p-4"
+                                    className="flex items-center gap-3 rounded-2xl bg-tile p-3 ring-1 ring-border"
                                 >
-                                    <div className="flex flex-1 flex-col gap-3">
-                                        <div className="flex items-center justify-between">
-                                            <p className="text-base font-semibold text-foreground">
-                                                {exercise.name}
-                                            </p>
-                                            <ExerciseHelpButton exerciseName={exercise.name} />
-                                        </div>
-                                        <div className="flex gap-1.5">
-                                            <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold uppercase text-muted-foreground">
-                                                {exercise.sets} séries
-                                            </span>
-                                            <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold uppercase text-muted-foreground">
-                                                {exercise.reps} reps
-                                            </span>
-                                            <span className="flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold uppercase text-muted-foreground">
-                                                <Zap className="h-3.5 w-3.5" />
+                                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-sm font-semibold text-orange-700 tabular-nums dark:bg-orange-500/15 dark:text-orange-300">
+                                        {i + 1}
+                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                        <p className="font-medium">{exercise.name}</p>
+                                        <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
+                                            {exercise.sets} séries × {exercise.reps} reps
+                                            <span className="flex items-center gap-1">
+                                                <Timer className="size-3.5" aria-label="Descanso" />
                                                 {exercise.restTimeInSeconds}s
                                             </span>
-                                        </div>
+                                        </p>
                                     </div>
+                                    <ExerciseHelpButton exerciseName={exercise.name} />
                                 </div>
                             ))}
-                        </div>
+                        </Card>
+                    )}
 
-                        {/* Bottom Action Button */}
-                        {hasCompleted ? (
-                            <CompletedButton />
-                        ) : hasStarted ? (
-                            <CompleteSessionButton
-                                workoutPlanId={workoutPlanId}
-                                workoutDayId={workoutDayId}
-                                sessionId={activeSession.id}
-                            />
-                        ) : null}
-                    </>
-                )}
-            </div>
-
-            <BottomNav />
-        </div>
+                    {hasCompleted ? (
+                        <CompletedButton />
+                    ) : hasStarted ? (
+                        <CompleteSessionButton
+                            workoutPlanId={workoutPlanId}
+                            workoutDayId={workoutDayId}
+                            sessionId={activeSession.id}
+                        />
+                    ) : null}
+                </>
+            )}
+        </PageShell>
     )
 }

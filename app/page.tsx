@@ -1,18 +1,17 @@
 import { redirect } from "next/navigation"
 import { headers } from "next/headers"
-import { Inter_Tight } from "next/font/google"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight, Dumbbell } from "lucide-react"
 import { authClient } from "./_lib/auth-client"
 import { getUserTimeZone, todayIn } from "./_lib/timezone"
 import { getHomeData } from "./_lib/api/fetch_generated"
-import { BottomNav } from "./_components/bottom-nav"
 import { ConsistencyTracker } from "./_components/consistency-tracker"
 import { WorkoutDayCard } from "./_components/workout-day-card"
 import { BoraButton } from "./_components/bora-button"
-
-const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "600"] })
+import { IconTile } from "./_components/icon-tile"
+import { PageShell } from "./_components/page-shell"
+import { PhotoCard } from "./_components/photo-card"
 
 export default async function Home() {
     const session = await authClient.getSession({
@@ -29,50 +28,34 @@ export default async function Home() {
     const firstName = session.data.user.name?.split(" ")[0] ?? ""
 
     return (
-        <div className={`flex min-h-screen flex-col bg-background pb-20 ${interTight.className}`}>
-            {/* Banner */}
-            <div className="relative h-[296px] w-full overflow-hidden">
-                <Image
-                    src="/home-banner.jpg"
-                    alt=""
-                    fill
-                    className="object-cover"
-                    priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
-                <div className="absolute inset-0 flex flex-col justify-between p-5">
-                    <div className="flex items-center justify-between">
-                        <Image src="/text.svg" alt="FIT.AI" width={140} height={30} unoptimized />
+        <PageShell>
+            <PhotoCard
+                src="/home-banner.jpg"
+                priority
+                className="h-80 animate-rise"
+                imageClassName="object-[center_30%]"
+            >
+                <Image src="/text.svg" alt="Evolv" width={120} height={26} unoptimized />
+                <div className="flex items-end justify-between gap-4">
+                    <div>
+                        <p className="text-sm text-stone-200">Olá, {firstName}</p>
+                        <h1 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">Bora treinar hoje?</h1>
                     </div>
-                    <div className="flex flex-col gap-3">
-                        <div className="flex flex-col gap-1">
-                            <p className="text-sm text-white/80">
-                                Olá, {firstName}
-                            </p>
-                            <h1 className="text-2xl font-semibold text-white">
-                                Bora treinar hoje?
-                            </h1>
-                        </div>
-                        <BoraButton />
-                    </div>
+                    <BoraButton />
                 </div>
-            </div>
+            </PhotoCard>
 
-            {/* Consistency */}
             {homeData && (
-                <div className="mt-5">
-                    <ConsistencyTracker
-                        consistencyByDay={homeData.consistencyByDay}
-                        workoutStreak={homeData.workoutStreak}
-                        today={today}
-                    />
-                </div>
+                <ConsistencyTracker
+                    consistencyByDay={homeData.consistencyByDay}
+                    workoutStreak={homeData.workoutStreak}
+                    today={today}
+                />
             )}
 
-            {/* Today's Workout */}
             {homeData?.todayWorkoutDay && (
-                <div className="mt-5 px-5">
-                    <h2 className="mb-3 text-base font-semibold text-foreground">Treino de hoje</h2>
+                <section className="mt-2 flex animate-rise flex-col gap-3 [animation-delay:160ms]">
+                    <h2 className="text-xl font-semibold tracking-tight">Treino de hoje</h2>
                     <WorkoutDayCard
                         name={homeData.todayWorkoutDay.name}
                         weekDay={homeData.todayWorkoutDay.weekDay}
@@ -83,29 +66,23 @@ export default async function Home() {
                         workoutPlanId={homeData.todayWorkoutDay.workoutPlanId}
                         workoutDayId={homeData.todayWorkoutDay.id}
                     />
-                </div>
+                </section>
             )}
 
-            {/* Exercise library */}
-            <div className="mt-5 px-5">
-                <h2 className="mb-3 text-base font-semibold text-foreground">Meus exercícios</h2>
+            <section className="mt-2 flex animate-rise flex-col gap-3 [animation-delay:240ms]">
+                <h2 className="text-xl font-semibold tracking-tight">Meus exercícios</h2>
                 <Link
                     href="/exercises"
-                    className="flex items-center gap-4 rounded-2xl border border-border p-4 active:bg-muted/60"
+                    className="flex items-center gap-4 rounded-3xl bg-card p-4 shadow-card transition-colors hover:bg-tile"
                 >
-                    <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <Dumbbell className="h-5 w-5" />
+                    <IconTile icon={Dumbbell} tone="orange" />
+                    <div className="flex-1">
+                        <p className="font-medium">Biblioteca de exercícios</p>
+                        <p className="text-sm text-muted-foreground">Veja, crie e edite seus exercícios</p>
                     </div>
-                    <div className="flex flex-1 flex-col">
-                        <span className="text-sm font-semibold text-foreground">Biblioteca de exercícios</span>
-                        <span className="text-xs text-muted-foreground">Veja, crie e edite seus exercícios</span>
-                    </div>
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
                 </Link>
-            </div>
-
-            {/* Bottom Navigation */}
-            <BottomNav />
-        </div>
+            </section>
+        </PageShell>
     )
 }

@@ -1,17 +1,19 @@
 "use client"
 
+import { ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { useChatDrawer } from "../_lib/use-chat-drawer"
 
 export function BoraButton() {
     const { openChat } = useChatDrawer()
 
     return (
-        <button
-            type="button"
+        <Button
             onClick={openChat}
-            className="w-fit rounded-full bg-accent-orange px-5 py-1.5 text-sm font-semibold text-accent-orange-foreground"
+            className="h-11 shrink-0 rounded-full bg-white px-5 text-stone-900 shadow-md hover:bg-stone-100"
         >
             Bora!
-        </button>
+            <ArrowRight />
+        </Button>
     )
 }

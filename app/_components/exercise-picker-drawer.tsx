@@ -24,7 +24,7 @@ export function ExercisePickerDrawer({ open, onOpenChange, exercises, onPick, on
                         <DrawerTitle>Adicionar exercício</DrawerTitle>
                         <DrawerDescription>Toque em um exercício para adicionar.</DrawerDescription>
                     </div>
-                    <Button variant="outline" className="h-10 shrink-0 rounded-full" onClick={onCreateNew}>
+                    <Button variant="outline" className="h-10 shrink-0" onClick={onCreateNew}>
                         <Plus />
                         Novo
                     </Button>
@@ -33,7 +33,7 @@ export function ExercisePickerDrawer({ open, onOpenChange, exercises, onPick, on
                     <ExerciseLibrary
                         exercises={exercises}
                         onSelect={onPick}
-                        selectIcon={<Plus className="h-5 w-5 text-primary" />}
+                        selectIcon={<Plus className="h-5 w-5" />}
                     />
                 </div>
             </DrawerContent>

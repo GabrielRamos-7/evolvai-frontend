@@ -41,9 +41,6 @@ const formSchema = z.object({
 
 type FormValues = z.input<typeof formSchema>
 
-const CHIP_CLASS =
-    "h-10 rounded-full border border-border px-4 data-[spacing=0]:rounded-full data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
-
 interface ExerciseFormDrawerProps {
     open: boolean
     onOpenChange: (open: boolean) => void
@@ -108,7 +105,7 @@ export function ExerciseFormDrawer({ open, onOpenChange, exercise, onSaved }: Ex
 
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="flex min-h-0 flex-1 flex-col">
-                        <div className="flex flex-col gap-5 overflow-y-auto px-4 pb-4">
+                        <div className="flex flex-col gap-5 overflow-y-auto px-5 pb-5">
                             <FormField
                                 control={form.control}
                                 name="name"
@@ -116,7 +113,7 @@ export function ExerciseFormDrawer({ open, onOpenChange, exercise, onSaved }: Ex
                                     <FormItem>
                                         <FormLabel>Nome</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Ex: Supino Reto" className="h-11" {...field} />
+                                            <Input placeholder="Ex: Supino Reto" {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -132,6 +129,8 @@ export function ExerciseFormDrawer({ open, onOpenChange, exercise, onSaved }: Ex
                                         <FormControl>
                                             <ToggleGroup
                                                 type="single"
+                                                variant="chip"
+                                                size="lg"
                                                 spacing={2}
                                                 value={field.value ?? ""}
                                                 onValueChange={(value) => {
@@ -147,7 +146,7 @@ export function ExerciseFormDrawer({ open, onOpenChange, exercise, onSaved }: Ex
                                                 className="flex-wrap"
                                             >
                                                 {REGIONS.map((r) => (
-                                                    <ToggleGroupItem key={r} value={r} className={CHIP_CLASS}>
+                                                    <ToggleGroupItem key={r} value={r}>
                                                         {REGION_LABELS[r]}
                                                     </ToggleGroupItem>
                                                 ))}
@@ -168,13 +167,15 @@ export function ExerciseFormDrawer({ open, onOpenChange, exercise, onSaved }: Ex
                                             <FormControl>
                                                 <ToggleGroup
                                                     type="multiple"
+                                                    variant="chip"
+                                                    size="lg"
                                                     spacing={2}
                                                     value={field.value}
                                                     onValueChange={field.onChange}
                                                     className="flex-wrap"
                                                 >
                                                     {REGION_MUSCLES[region].map((m) => (
-                                                        <ToggleGroupItem key={m} value={m} className={CHIP_CLASS}>
+                                                        <ToggleGroupItem key={m} value={m}>
                                                             {MUSCLE_LABELS[m]}
                                                         </ToggleGroupItem>
                                                     ))}
@@ -197,13 +198,15 @@ export function ExerciseFormDrawer({ open, onOpenChange, exercise, onSaved }: Ex
                                         <FormControl>
                                             <ToggleGroup
                                                 type="single"
+                                                variant="chip"
+                                                size="lg"
                                                 spacing={2}
                                                 value={field.value ?? ""}
                                                 onValueChange={(value) => value && field.onChange(value)}
                                                 className="flex-wrap"
                                             >
                                                 {EQUIPMENTS.map((e) => (
-                                                    <ToggleGroupItem key={e} value={e} className={CHIP_CLASS}>
+                                                    <ToggleGroupItem key={e} value={e}>
                                                         {EQUIPMENT_LABELS[e]}
                                                     </ToggleGroupItem>
                                                 ))}
@@ -223,13 +226,15 @@ export function ExerciseFormDrawer({ open, onOpenChange, exercise, onSaved }: Ex
                                         <FormControl>
                                             <ToggleGroup
                                                 type="single"
+                                                variant="chip"
+                                                size="lg"
                                                 spacing={2}
                                                 value={field.value ?? ""}
                                                 onValueChange={(value) => value && field.onChange(value)}
                                                 className="flex-wrap"
                                             >
                                                 {MECHANICS.map((m) => (
-                                                    <ToggleGroupItem key={m} value={m} className={CHIP_CLASS}>
+                                                    <ToggleGroupItem key={m} value={m}>
                                                         {MECHANIC_LABELS[m]}
                                                     </ToggleGroupItem>
                                                 ))}
@@ -247,7 +252,7 @@ export function ExerciseFormDrawer({ open, onOpenChange, exercise, onSaved }: Ex
                                     Não foi possível salvar o exercício. Tente novamente.
                                 </p>
                             )}
-                            <Button type="submit" size="lg" className="h-12 rounded-full" disabled={isPending}>
+                            <Button type="submit" size="lg" disabled={isPending}>
                                 {isPending ? "Salvando..." : exercise ? "Salvar alterações" : "Criar exercício"}
                             </Button>
                         </DrawerFooter>

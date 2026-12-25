@@ -99,6 +99,10 @@ In production, the frontend and API share a parent domain (`app.` / `api.` subdo
 
 Server components can't see the browser's timezone, so `app/_components/timezone-sync.tsx` (mounted in the root layout) stores it in a `tz` cookie and refreshes once when it is missing or changes. `app/_lib/timezone.ts` reads it (`getUserTimeZone()`, falls back to UTC) and provides `todayIn(timeZone)`. **Never** use `dayjs()` / `new Date()` to decide what "today" is in a server component; use `todayIn(await getUserTimeZone())` and pass it down as a prop. `app/_lib/fetch.ts` forwards the timezone to the API as an `x-timezone` header on every generated-client call.
 
+### Design System
+
+The UI follows `design-system/oemsz26-design-system/design-system.html` (Moveflux): Inter, warm stone neutrals, ink (`primary`) actions, saturated color only on icon tints, gradients and status. Tokens live in `app/globals.css`; the dark theme is our own derivation, since the source is light-only. Prefer tokens (`bg-card`, `bg-tile` for rows inside a card, `shadow-card`, `shadow-media`) over raw colors. Building blocks in `app/_components/`: `PageShell` (every signed-in page), `PageHeader`, `PhotoCard`, `StatCard` + `Metric`, `RingGauge`, `IconTile`. Use `Badge` variants `success` / `next` / `pending` for status, and `variant="chip"` on `ToggleGroup` for filters. Entrances use `animate-rise`; never put it on an ancestor of a `fixed` element.
+
 ### Rendering
 
 `app/layout.tsx` sets `export const dynamic = "force-dynamic"` because pages read cookies and session data per request. Static prerendering breaks the build.

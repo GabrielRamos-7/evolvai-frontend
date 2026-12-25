@@ -17,9 +17,6 @@ import { ExerciseListItem } from "./exercise-list-item"
 
 const ALL = "ALL"
 
-const CHIP_CLASS =
-    "h-9 rounded-full border border-border px-4 data-[spacing=0]:rounded-full data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
-
 interface ExerciseLibraryProps {
     exercises: LibraryExercise[]
     onSelect: (exercise: LibraryExercise) => void
@@ -59,13 +56,14 @@ export function ExerciseLibrary({ exercises, onSelect, selectIcon, renderAction 
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
                         placeholder="Buscar exercício"
-                        className="h-11 rounded-full pl-9"
+                        className="pl-9"
                         type="search"
                     />
                 </div>
 
                 <ToggleGroup
                     type="single"
+                    variant="chip"
                     spacing={2}
                     value={region}
                     onValueChange={(value) => {
@@ -75,11 +73,9 @@ export function ExerciseLibrary({ exercises, onSelect, selectIcon, renderAction 
                     }}
                     className="-mx-5 w-auto max-w-none overflow-x-auto px-5 pb-1 [scrollbar-width:none]"
                 >
-                    <ToggleGroupItem value={ALL} className={CHIP_CLASS}>
-                        Todos
-                    </ToggleGroupItem>
+                    <ToggleGroupItem value={ALL}>Todos</ToggleGroupItem>
                     {REGIONS.map((r) => (
-                        <ToggleGroupItem key={r} value={r} className={CHIP_CLASS}>
+                        <ToggleGroupItem key={r} value={r}>
                             {REGION_LABELS[r]}
                         </ToggleGroupItem>
                     ))}
@@ -88,6 +84,7 @@ export function ExerciseLibrary({ exercises, onSelect, selectIcon, renderAction 
                 {region !== ALL && (
                     <ToggleGroup
                         type="single"
+                        variant="chip"
                         spacing={2}
                         value={muscle}
                         onValueChange={(value) => {
@@ -95,11 +92,9 @@ export function ExerciseLibrary({ exercises, onSelect, selectIcon, renderAction 
                         }}
                         className="-mx-5 w-auto max-w-none overflow-x-auto px-5 pb-1 [scrollbar-width:none]"
                     >
-                        <ToggleGroupItem value={ALL} size="sm" className={CHIP_CLASS}>
-                            Todos os músculos
-                        </ToggleGroupItem>
+                        <ToggleGroupItem value={ALL}>Todos os músculos</ToggleGroupItem>
                         {REGION_MUSCLES[region].map((m) => (
-                            <ToggleGroupItem key={m} value={m} size="sm" className={CHIP_CLASS}>
+                            <ToggleGroupItem key={m} value={m}>
                                 {MUSCLE_LABELS[m]}
                             </ToggleGroupItem>
                         ))}
@@ -111,8 +106,8 @@ export function ExerciseLibrary({ exercises, onSelect, selectIcon, renderAction 
                 <p className="py-10 text-center text-sm text-muted-foreground">Nenhum exercício encontrado.</p>
             ) : (
                 groups.map((group) => (
-                    <section key={group.region} className="flex flex-col gap-2">
-                        <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    <section key={group.region} className="flex flex-col gap-3">
+                        <h2 className="text-sm font-medium text-muted-foreground">
                             {REGION_LABELS[group.region]} · {group.items.length}
                         </h2>
                         {group.items.map((exercise) => (
@@ -133,5 +128,8 @@ export function ExerciseLibrary({ exercises, onSelect, selectIcon, renderAction 
 
 // Case- and accent-insensitive matching ("supino" finds "Supino", "elevacao" finds "Elevação").
 function normalize(text: string) {
-    return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+    return text
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase()
 }

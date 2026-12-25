@@ -4,8 +4,16 @@ import { authClient } from "../_lib/auth-client";
 import { redirect } from "next/navigation";
 import { WorkoutDayCard } from "../_components/workout-day-card";
 import Link from "next/link";
-import { ChevronLeft, Trash2, Check } from "lucide-react";
-import { BottomNav } from "../_components/bottom-nav";
+import { Trash2, Check } from "lucide-react";
+import dayjs from "dayjs";
+import { getUserTimeZone, todayIn } from "../_lib/timezone";
+import { PageHeader } from "../_components/page-header";
+import { PageShell } from "../_components/page-shell";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
+// Indexed by dayjs().day().
+const WEEK_DAYS = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"]
 
 
 export default async function WorkoutPlans({ searchParams }: { searchParams: Promise<{ edit?: string }> }){
@@ -20,35 +28,30 @@ export default async function WorkoutPlans({ searchParams }: { searchParams: Pro
     const plansResponse = await listWorkoutPlans()
     const plansData = plansResponse.status === 200 ? plansResponse.data : null
     const activePlan = plansData?.plans?.find(plan => plan.isActive)
+    const todayWeekDay = WEEK_DAYS[dayjs(todayIn(await getUserTimeZone())).day()]
 
     return (
-        <div className="flex min-h-screen flex-col bg-background pb-20">
-            <div className="flex items-center gap-4 p-4">
-                <Link href="/">
-                    <ChevronLeft className="h-6 w-6 text-foreground" />
-                </Link>
-                <h1 className="text-lg font-semibold text-foreground">
-                    Treinos da Semana
-                </h1>
-                <Link
-                    href={editing ? "/workouts" : "/workouts?edit=1"}
-                    className="ml-auto"
-                    aria-label={editing ? "Concluir edição" : "Editar dias"}
-                >
-                    {editing ? (
-                        <Check className="h-6 w-6 text-primary" />
-                    ) : (
-                        <Trash2 className="h-6 w-6 text-foreground" />
-                    )}
-                </Link>
-            </div>
+        <PageShell>
+            <PageHeader
+                title="Treinos da Semana"
+                subtitle={activePlan?.name}
+                backHref="/"
+                action={
+                    <Button asChild variant={editing ? "default" : "outline"} size="icon-lg">
+                        <Link
+                            href={editing ? "/workouts" : "/workouts?edit=1"}
+                            aria-label={editing ? "Concluir edição" : "Editar dias"}
+                        >
+                            {editing ? <Check className="size-5" /> : <Trash2 className="size-5" />}
+                        </Link>
+                    </Button>
+                }
+            />
 
             {activePlan ? (
-                <div className="flex flex-col gap-1">
-                    {activePlan.workoutDays.map(day => (
-                        <div key={day.id} className={day.isRest ? "" : ""}>
-                            <WorkoutDayCard
-                            key={day.id}
+                activePlan.workoutDays.map((day, i) => (
+                    <div key={day.id} className="animate-rise" style={{ animationDelay: `${i * 50}ms` }}>
+                        <WorkoutDayCard
                             name={day.name}
                             weekDay={day.weekDay}
                             isRest={day.isRest}
@@ -57,18 +60,16 @@ export default async function WorkoutPlans({ searchParams }: { searchParams: Pro
                             coverImageUrl={day.coverImageUrl}
                             workoutPlanId={activePlan.id}
                             workoutDayId={day.id}
+                            isToday={day.weekDay === todayWeekDay}
                             editing={editing}
                         />
-                        </div>
-                    ))}
-                </div>
+                    </div>
+                ))
             ) : (
-                <div className="flex flex-1 items-center justify-center">
+                <Card className="items-center px-5 text-center">
                     <p className="text-sm text-muted-foreground">Nenhum plano ativo encontrado.</p>
-                </div>
+                </Card>
             )}
-
-            <BottomNav />
-        </div>
+        </PageShell>
     )
 }
